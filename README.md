@@ -243,20 +243,6 @@ docs/                      estimator flowchart (PNG for the README, EPS original
 
 ## 7. How to cite
 
-If you use MP-Estimator, please cite:
-
-> <AUTHORS>, "<TITLE>", <JOURNAL>, <YEAR>. DOI: <DOI>
-
-```bibtex
-@article{<KEY>,
-  author  = {<AUTHORS>},
-  title   = {<TITLE>},
-  journal = {<JOURNAL>},
-  year    = {<YEAR>},
-  doi     = {<DOI>}
-}
-```
-
 ## License
 
 MIT; see `LICENSE`.
