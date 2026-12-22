@@ -245,4 +245,6 @@ docs/                      estimator flowchart (PNG for the README, EPS original
 
 ## License
 
-MIT; see `LICENSE`.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Kartik Ruikar and Nagabhushana Rao Vadlamani.
+You may use, modify and redistribute the code, including commercially,
+as long as the copyright and licence notice are kept.
