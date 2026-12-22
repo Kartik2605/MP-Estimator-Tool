@@ -1,0 +1,36 @@
+# mpest_step3_scan: per-kernel byte ratios, conversions and memory parts
+# scan_mode = fortran
+# step1_file = results/rk3d_step1_kernels.txt
+# step2_file = results/rk3d_step2_split.txt
+# grid = nx=256 ny=192 nz=128
+# split_dim = ny
+# nblocks = 1
+# plane_points = 32768
+# rk_stages = 3
+# NJ_split = 123
+# N64 = 126
+# N32 = 73
+# f = 0.366834
+# nj_ghost = 3
+# amp_gemm = dgemm
+# mem_persistent_MiB_DP = 816.0
+# mem_transient_MiB_DP = 48.0
+# mem_transient_routine_DP = compute_visc
+# mem_persistent_MiB_SP = 408.0
+# mem_transient_MiB_SP = 24.0
+# mem_transient_routine_SP = compute_visc
+# mem_persistent_MiB_AMP = 672.0
+# mem_transient_MiB_AMP = 48.0
+# mem_transient_routine_AMP = compute_visc
+# mem_persistent_MiB_SMP = 690.6
+# mem_transient_MiB_SMP = 40.6
+# mem_transient_routine_SMP = fp64_compute_visc+fp32_compute_visc
+# kernels = 6
+# unmapped = -
+# columns: kernel mapped jdep trips refs_all refs_cvt rho_SP rho_AMP sigma64 sigma32 rho_SMP cvt_AMP converted_arrays
+compute_rhs_61                       1 1   30403800    15     4 0.500000 0.750000 0.656250 0.380208 0.846354 1.216152e+08 rhs,visc
+update_solution_82                   1 1   31457280     3     1 0.500000 0.833333 0.656250 0.380208 0.846354 3.145728e+07 rhs
+compute_pressure_22                  1 1    6291456     6     0 0.500000 1.000000 0.656250 0.380208 0.846354 0.000000e+00 -
+save_old_6                           1 1   31457280     2     0 0.500000 1.000000 0.656250 0.380208 0.846354 0.000000e+00 -
+compute_visc_38                      1 1    6291456     3     0 0.500000 1.000000 0.656250 0.380208 0.846354 0.000000e+00 -
+compute_visc_46                      1 1    6291456     2     1 0.500000 0.750000 0.656250 0.380208 0.846354 6.291456e+06 visc

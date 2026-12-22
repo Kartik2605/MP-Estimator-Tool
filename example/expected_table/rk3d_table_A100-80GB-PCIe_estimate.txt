@@ -1,0 +1,42 @@
+# mpest_step4_estimate: predicted time, speed-up and GPU memory per strategy
+# step1_file = results_table/rk3d_table_step1_kernels.txt
+# step2_file = results_table/rk3d_table_step2_split.txt
+# step3_file = results_table/rk3d_table_step3_scan.txt
+# profile_gpu = A100-80GB-PCIe   (from step 1: bw_GBps 1935, sms 108, clock_GHz 1.41, cc 8.0, eta, t_mem, t_lat)
+# target_gpu = A100-80GB-PCIe
+# target_bw_GBps = 1935
+# target_sms = 108
+# target_clock_GHz = 1.41
+# target_cc = 8.0
+# target_mem_GiB = 80
+# target_P64_flops = 9.7459e+12
+# target_P32_flops = 1.9492e+13
+# target_C_cvt_per_s = 2.4365e+12
+# target_theta_threads = 221184
+# eta = 0.820059   (from step 1)
+# latency_scale = 1.000000
+# launches_per_iter = 16
+# NJ_split = 123
+# N64 = 126
+# N32 = 73
+# f = 0.366834
+# nj_ghost = 3
+# rk_stages = 3
+# smp_ghost_bytes_per_stage = 1.1796e+07
+# smp_overhead_s = 5.2302e-05
+# nsteps = 20000
+# ctx_MiB = 1600.0 (default)
+# columns: strategy T_s speedup wall_h persistent_MiB transient_MiB mem_MiB mem_GiB mem_saving_pct fits_target
+DP   4.590688e-03  1.0000      0.026      816.0      48.0     2464.0    2.406    0.00 yes
+SP   2.352378e-03  1.9515      0.013      408.0      24.0     2032.0    1.984   17.53 yes
+AMP  4.079740e-03  1.1252      0.023      672.0      48.0     2320.0    2.266    5.84 yes
+SMP  3.959334e-03  1.1595      0.022      690.6      40.6     2331.2    2.277    5.39 yes
+
+# per-kernel time per launch on the target GPU, s (sorted by DP time per iteration)
+# kernel_columns: kernel n_r t_DP_profile t_DP t_SP t_AMP t_SMP smp_overlap
+#K compute_rhs_61                          3 5.6300e-04 5.6300e-04 2.8150e-04 4.7216e-04 4.7649e-04 0
+#K update_solution_82                      3 4.7814e-04 4.7814e-04 2.4081e-04 4.1194e-04 4.0534e-04 0
+#K compute_pressure_22                     3 1.9733e-04 1.9733e-04 1.0234e-04 1.9733e-04 1.6841e-04 0
+#K save_old_6                              1 3.2120e-04 3.2120e-04 1.6211e-04 3.2120e-04 2.7242e-04 0
+#K compute_visc_38                         3 1.0343e-04 1.0343e-04 5.5909e-05 1.0343e-04 8.9133e-05 0
+#K compute_visc_46                         3 8.1264e-05 8.1264e-05 4.9537e-05 6.7982e-05 7.2164e-05 0

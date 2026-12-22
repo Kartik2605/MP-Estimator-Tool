@@ -1,0 +1,13 @@
+# Per-kernel inputs of step 3 in table mode. One row per kernel name of step 1 (as ncu prints it).
+#   jdep     1 if the kernel loops over the split direction (SPLIT_DIM), else 0
+#   rho_SP   bytes moved by the all-FP32 kernel / bytes moved by the FP64 kernel   (0.5 if every array halves)
+#   rho_AMP  bytes moved by the AMP kernel / bytes moved by the FP64 kernel
+#   cvt_AMP  FP32<->FP64 conversions per launch in AMP (points x references to arrays stored in FP32)
+#   trips    threads (loop iterations) per launch; optional, 0 = unknown
+# columns: kernel jdep rho_SP rho_AMP cvt_AMP trips
+save_old_6            1 0.5  1.0       0           31457280
+compute_pressure_22   1 0.5  1.0       0           6291456
+compute_visc_38       1 0.5  1.0       0           6291456
+compute_visc_46       1 0.5  0.75      6291456     6291456
+compute_rhs_61        1 0.5  0.75      121615200   30403800
+update_solution_82    1 0.5  0.833333  31457280    31457280
