@@ -32,7 +32,7 @@ FLOP per DMMA = 2*m*n*k of the instruction shape in the kernel name ('tensor16x8
 'd884gemm' = m8n8k4 in CUTLASS), 512 (m8n8k4) when the name gives none. cuBLAS GEMMs are renamed
 cublas_<tile>_<layout>. With DP_MEASURED_S set, every t_r is first scaled by DP_MEASURED_S / sum(n_r*t_r).
 
-  python3 mpest_step1_profile.py <case folder>
+  python3 mpest/step1_profile.py <case folder>
 
 Profile commands (ncu text output; --launch-skip past start-up, --launch-count over >= 2 iterations):
   ncu --metrics dram__bytes.sum,gpu__time_duration.sum --launch-skip S --launch-count C ./dp_exe > bytes.log
@@ -45,7 +45,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mpest_common import CC_RATE, TC64, case_arg, gpu_spec, need, rel  # noqa: E402
+from common import CC_RATE, TC64, case_arg, gpu_spec, need, rel  # noqa: E402
 
 UNIT = {'byte': 1, 'Kbyte': 1e3, 'Mbyte': 1e6, 'Gbyte': 1e9, 'Tbyte': 1e12, 'nsecond': 1e-9,
         'usecond': 1e-6, 'msecond': 1e-3, 'second': 1, 'inst': 1,
@@ -181,7 +181,7 @@ def write(path, c, gpu, eta, rows, window, ncu=None):
     tot = lambda i: sum(r[1] * r[i] for r in rows)
     T = tot(3)
     with open(path, 'w') as f:
-        f.write('# mpest_step1_profile: per-kernel DP split of one timed iteration\n')
+        f.write('# MP-Estimator step 1: per-kernel DP split of one timed iteration\n')
         f.write('# bytes_log = %s\n# ai_log = %s\n' % (rel(c, c.BYTES_LOG), rel(c, c.AI_LOG)))
         f.write('# gpu = %s\n# bw_GBps = %g\n# sms = %d\n# clock_GHz = %g\n# cc = %s\n# mem_GiB = %g\n'
                 % (c.PROFILE_GPU, bw, sms, clk, cc, mem))

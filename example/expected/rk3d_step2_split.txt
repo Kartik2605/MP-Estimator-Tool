@@ -1,4 +1,4 @@
-# mpest_step2_split: SMP split plane
+# MP-Estimator step 2: SMP split plane
 # split_file = rk3d_indicator.txt
 # split_format = text
 # blocks = 1

@@ -23,7 +23,7 @@ SCAN_MODE = 'fortran'  scans OpenACC Fortran sources. Kernels must be named <rou
 SCAN_MODE = 'table'    reads KERNEL_TABLE (columns: kernel jdep rho_SP rho_AMP cvt_AMP [trips]) and MEMORY_MIB,
     for codes that are not OpenACC Fortran (CUDA, Kokkos, OpenMP, ...). See README.
 
-  python3 mpest_step3_scan.py <case folder>
+  python3 mpest/step3_scan.py <case folder>
 """
 import collections
 import glob
@@ -32,7 +32,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mpest_common import case_arg, need, read_header, rel  # noqa: E402
+from common import case_arg, need, read_header, rel  # noqa: E402
 
 EXPR_SUBS = ()       # set from the case config in run(): (regex, replacement) pairs for bounds and conditions
 STRATS = ('DP', 'SP', 'AMP', 'SMP')
@@ -422,7 +422,7 @@ def scan_table(c, kernels):
 
 def write(c, split, rows, mem, amp_gemm):
     with open(c.STEP3_FILE, 'w') as f:
-        f.write('# mpest_step3_scan: per-kernel byte ratios, conversions and memory parts\n')
+        f.write('# MP-Estimator step 3: per-kernel byte ratios, conversions and memory parts\n')
         f.write('# scan_mode = %s\n' % c.SCAN_MODE)
         f.write('# step1_file = %s\n# step2_file = %s\n' % (rel(c, c.STEP1_FILE), rel(c, c.STEP2_FILE)))
         f.write('# grid = %s\n# split_dim = %s\n# nblocks = %d\n'

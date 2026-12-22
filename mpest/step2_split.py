@@ -17,7 +17,7 @@ SPLIT_FORMAT = 'fortran'  little-endian Fortran unformatted sequential file of t
                           has a plane below the cutoff decides.
 SPLIT_FILE = None         no file: NJ_SPLIT is used with NJ = PARAMS[SPLIT_DIM].
 
-  python3 mpest_step2_split.py <case folder>
+  python3 mpest/step2_split.py <case folder>
 """
 import array
 import os
@@ -25,7 +25,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mpest_common import case_arg, need, rel  # noqa: E402
+from common import case_arg, need, rel  # noqa: E402
 
 
 def read_fortran(path):
@@ -107,7 +107,7 @@ def run(c):
     if r['nj'] != c.PARAMS[c.SPLIT_DIM]:
         sys.exit('the split file has NJ = %d planes but PARAMS[%r] = %d' % (r['nj'], c.SPLIT_DIM, c.PARAMS[c.SPLIT_DIM]))
     with open(c.STEP2_FILE, 'w') as f:
-        f.write('# mpest_step2_split: SMP split plane\n')
+        f.write('# MP-Estimator step 2: SMP split plane\n')
         f.write('# split_file = %s\n# split_format = %s\n# blocks = %d\n' % (rel(c, c.SPLIT_FILE), c.SPLIT_FORMAT, len(blocks)))
         f.write('# cutoff = %s\n# nj_ghost = %d\n' % ('- (NJ_split fixed)' if c.NJ_SPLIT else '%g' % c.SPLIT_CUTOFF, c.NJ_GHOST))
         f.write('# split_block = %d\n# NJ = %d\n' % (r['block'], r['nj']))

@@ -102,7 +102,7 @@ def load_cfg(case, mkdir=True):
     user = {k: v for k, v in runpy.run_path(path).items() if k.isupper()}
     unknown = sorted(set(user) - set(DEFAULTS))
     if unknown:
-        sys.exit('%s: unknown keys %s (valid keys: mpest_common.py DEFAULTS)' % (path, ', '.join(unknown)))
+        sys.exit('%s: unknown keys %s (valid keys: mpest/common.py DEFAULTS)' % (path, ', '.join(unknown)))
     c = Cfg(DEFAULTS, **user)
     c['CASE_DIR'] = os.path.dirname(os.path.abspath(path))
     for k in PATH_KEYS:

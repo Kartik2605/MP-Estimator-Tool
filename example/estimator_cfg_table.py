@@ -1,5 +1,5 @@
 # MP-Estimator case config: the same RK3D case, table mode (no source scan), as for a CUDA/Kokkos/OpenMP code.
-# Run from the MP-Estimator folder:  python3 mpest_run.py example/estimator_cfg_table.py
+# Run from the MP-Estimator folder:  python3 mpest/run.py example/estimator_cfg_table.py
 
 CASE_NAME = 'rk3d_table'
 PROFILE_GPU = 'A100-80GB-PCIe'

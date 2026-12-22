@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs the RK3D example in both step-3 modes and compares every output file with example/expected*/.
 
-  python3 test_example.py          # prints OK, or the lines that differ; exit status 1 on a difference
+  python3 tests/test_example.py    # prints OK, or the lines that differ; exit status 1 on a difference
 """
 import contextlib
 import difflib
@@ -11,10 +11,10 @@ import re
 import sys
 import tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from mpest_common import load_cfg  # noqa: E402
-from mpest_run import STEPS  # noqa: E402
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repository root
+sys.path.insert(0, os.path.join(HERE, 'mpest'))
+from common import load_cfg  # noqa: E402
+from run import STEPS  # noqa: E402
 
 CASES = (('estimator_cfg.py', 'expected'), ('estimator_cfg_table.py', 'expected_table'))
 SKIP = re.compile(r'^# \w+_file = ')          # output paths differ between runs

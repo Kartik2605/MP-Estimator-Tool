@@ -3,20 +3,20 @@
 
 A case is a folder with estimator_cfg.py (or the path of a config file); outputs go to its OUTPUT_DIR.
 
-  python3 mpest_run.py example                        # all four steps
-  python3 mpest_run.py example/estimator_cfg_table.py # a config file other than estimator_cfg.py
-  python3 mpest_run.py example --steps 4              # only step 4 (e.g. after changing TARGET_GPU)
+  python3 mpest/run.py example                        # all four steps
+  python3 mpest/run.py example/estimator_cfg_table.py # a config file other than estimator_cfg.py
+  python3 mpest/run.py example --steps 4              # only step 4 (e.g. after changing TARGET_GPU)
 """
 import argparse
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mpest_common import CFG_NAME, load_cfg  # noqa: E402
-import mpest_step1_profile as s1  # noqa: E402
-import mpest_step2_split as s2  # noqa: E402
-import mpest_step3_scan as s3  # noqa: E402
-import mpest_step4_estimate as s4  # noqa: E402
+from common import CFG_NAME, load_cfg  # noqa: E402
+import step1_profile as s1  # noqa: E402
+import step2_split as s2  # noqa: E402
+import step3_scan as s3  # noqa: E402
+import step4_estimate as s4  # noqa: E402
 
 STEPS = {'1': s1, '2': s2, '3': s3, '4': s4}
 

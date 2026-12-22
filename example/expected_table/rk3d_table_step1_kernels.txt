@@ -1,4 +1,4 @@
-# mpest_step1_profile: per-kernel DP split of one timed iteration
+# MP-Estimator step 1: per-kernel DP split of one timed iteration
 # bytes_log = rk3d_dp_bytes.log
 # ai_log = rk3d_dp_ai.log
 # gpu = A100-80GB-PCIe

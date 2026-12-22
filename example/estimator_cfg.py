@@ -1,9 +1,9 @@
 # MP-Estimator case config: the synthetic RK3D case (example/rk3d_source), source-scan mode.
-# Run from the MP-Estimator folder:  python3 mpest_run.py example
-# Every key, its meaning and its default: mpest_common.py (DEFAULTS) and README.md. Relative paths are from this folder.
+# Run from the MP-Estimator folder:  python3 mpest/run.py example
+# Every key, its meaning and its default: mpest/common.py (DEFAULTS) and README.md. Relative paths are from this folder.
 
 CASE_NAME = 'rk3d'
-PROFILE_GPU = 'A100-80GB-PCIe'      # GPU the ncu logs were taken on (a name from mpest_common.GPUS, or 'custom')
+PROFILE_GPU = 'A100-80GB-PCIe'      # GPU the ncu logs were taken on (a name from mpest/common.py GPUS, or 'custom')
 TARGET_GPU = 'A100-80GB-PCIe'       # GPU to predict for; another GPU -> cross-GPU prediction (less accurate)
 OUTPUT_DIR = 'results'
 

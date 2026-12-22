@@ -19,9 +19,9 @@ Pure Python ≥ 3.8, standard library only. MIT license.
 ## 1. Quick start (example case RK3D)
 
 ```bash
-python3 mpest_run.py example                          # source-scan mode (OpenACC Fortran)
-python3 mpest_run.py example/estimator_cfg_table.py   # table mode (any code)
-python3 test_example.py                               # checks both against example/expected*/
+python3 mpest/run.py example                          # source-scan mode (OpenACC Fortran)
+python3 mpest/run.py example/estimator_cfg_table.py   # table mode (any code)
+python3 tests/test_example.py                         # checks both against example/expected*/
 ```
 
 `example/` holds **RK3D**, a synthetic test case: a 3-stage explicit Runge–Kutta update of a
@@ -50,12 +50,12 @@ which predicts the AMP and SMP times. Vector original: `docs/estimator_flowchart
 
 | step | script | input | output (`OUTPUT_DIR/`) |
 |---|---|---|---|
-| 1 | `mpest_step1_profile.py` | ncu logs of the DP run | `<case>_step1_kernels.txt`: per kernel `n_r, D_r, t_r, F_r` and the split `t_mem, t_fp, t_lat` |
-| 2 | `mpest_step2_split.py` | split indicator (or a fixed split) | `<case>_step2_split.txt`: `NJ_split, N64, N32` |
-| 3 | `mpest_step3_scan.py` | source code **or** a per-kernel table | `<case>_step3_scan.txt`: `rho_SP, rho_AMP, sigma64/32, conversions`, memory per strategy |
-| 4 | `mpest_step4_estimate.py` | steps 1–3, target GPU | `<case>_<GPU>_estimate.txt`: time, speed-up, wall time, memory |
+| 1 | `mpest/step1_profile.py` | ncu logs of the DP run | `<case>_step1_kernels.txt`: per kernel `n_r, D_r, t_r, F_r` and the split `t_mem, t_fp, t_lat` |
+| 2 | `mpest/step2_split.py` | split indicator (or a fixed split) | `<case>_step2_split.txt`: `NJ_split, N64, N32` |
+| 3 | `mpest/step3_scan.py` | source code **or** a per-kernel table | `<case>_step3_scan.txt`: `rho_SP, rho_AMP, sigma64/32, conversions`, memory per strategy |
+| 4 | `mpest/step4_estimate.py` | steps 1–3, target GPU | `<case>_<GPU>_estimate.txt`: time, speed-up, wall time, memory |
 
-`mpest_run.py` runs all four; each script also runs on its own (`python3 mpest_step3_scan.py <case>`).
+`mpest/run.py` runs all four; each script also runs on its own (`python3 mpest/step3_scan.py <case>`).
 
 **Step 1.** For every kernel *r* of one timed iteration (n_r launches, D_r DRAM bytes, t_r duration, F_r FP64 FLOP):
 
@@ -173,12 +173,12 @@ scan gives for RK3D, so both modes print the same estimate.
 ### 3.4 The case config: `estimator_cfg.py`
 
 A Python file of `UPPER_CASE = value` lines in the case folder. Relative paths are taken from its folder.
-Every key, with its default, is in `DEFAULTS` in `mpest_common.py`. The ones you will usually set:
+Every key, with its default, is in `DEFAULTS` in `mpest/common.py`. The ones you will usually set:
 
 | key | example | meaning |
 |---|---|---|
 | `CASE_NAME` | `'rk3d'` | prefix of the output files |
-| `PROFILE_GPU` | `'A100-80GB-PCIe'` | GPU of the logs: a name from `GPUS` in `mpest_common.py`, or `'custom'` |
+| `PROFILE_GPU` | `'A100-80GB-PCIe'` | GPU of the logs: a name from `GPUS` in `mpest/common.py`, or `'custom'` |
 | `TARGET_GPU` | `'H100-SXM'` | GPU to predict for (default: `PROFILE_GPU`) |
 | `CUSTOM_PROFILE_GPU`, `CUSTOM_TARGET_GPU` | `dict(bw=1008, sms=128, clock=2.52, cc='8.9', mem=24)` | GB/s, SM count, boost GHz, compute capability, GiB |
 | `PARAMS` | `dict(nx=256, ny=192, nz=128, use_sponge=0)` | case parameters (grid sizes, flags) |
@@ -197,7 +197,7 @@ Every key, with its default, is in `DEFAULTS` in `mpest_common.py`. The ones you
 
 ### 3.5 A GPU that is not in the table
 
-Add a line to `GPUS` in `mpest_common.py`: `'Name': (DRAM GB/s, SMs, boost GHz, 'cc', memory GiB)`. If its
+Add a line to `GPUS` in `mpest/common.py`: `'Name': (DRAM GB/s, SMs, boost GHz, 'cc', memory GiB)`. If its
 compute capability is new, add it to `CC_RATE` (FP64 FMA, FP32 FMA and FP64-conversion throughput per SM per clock,
 plus the maximum resident threads per SM, from the CUDA C++ Programming Guide) and, if it has fast FP64 tensor
 cores, to `TC64`. Or use `'custom'` with `CUSTOM_PROFILE_GPU` / `CUSTOM_TARGET_GPU`.
@@ -230,15 +230,17 @@ those get `rho_SP = 0.5`, `rho_AMP = 1`. Check them, or switch to table mode.
 ## 6. Files
 
 ```
-mpest_common.py            GPU table, config defaults and loader
-mpest_step1_profile.py     step 1
-mpest_step2_split.py       step 2
-mpest_step3_scan.py        step 3 (fortran / table)
-mpest_step4_estimate.py    step 4
-mpest_run.py               runs steps 1-4
-test_example.py            runs the RK3D example and compares with example/expected*/
-example/                   synthetic RK3D case (configs, logs, indicator, sources, expected outputs)
-docs/                      estimator flowchart (PNG for the README, EPS original)
+mpest/
+  common.py           GPU table, config defaults and loader
+  step1_profile.py    step 1
+  step2_split.py      step 2
+  step3_scan.py       step 3 (fortran / table)
+  step4_estimate.py   step 4
+  run.py              runs steps 1-4
+tests/
+  test_example.py     runs the RK3D example and compares with example/expected*/
+example/              synthetic RK3D case (configs, logs, indicator, sources, expected outputs)
+docs/                 estimator flowchart (PNG for the README, EPS original)
 ```
 
 ## 7. How to cite

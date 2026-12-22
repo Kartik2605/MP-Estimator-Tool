@@ -26,13 +26,13 @@ Iteration:  T_s = max(sum_r n_r*t_r,s, launches*t_launch);  SMP adds stages*(2*t
 Memory:     M_s = persistent_s + transient_s + CTX;  saving = 1 - M_s/M_DP
             CTX = measured DP peak - (persistent_DP + transient_DP) when DP_PEAK_MEM_MIB is given, else CTX_MIB
 
-  python3 mpest_step4_estimate.py <case folder>
+  python3 mpest/step4_estimate.py <case folder>
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mpest_common import CC_RATE, TC64, case_arg, gpu_spec, need, read_header, rel  # noqa: E402
+from common import CC_RATE, TC64, case_arg, gpu_spec, need, read_header, rel  # noqa: E402
 
 STRATS = ('DP', 'SP', 'AMP', 'SMP')
 
@@ -161,7 +161,7 @@ def predict(kern, case, mem, eta, ref, tgt, c):
 def write(path, c, ref, tgt, case, mem, res, nsteps):
     tot, mtot = res['tot'], res['mem']
     with open(path, 'w') as f:
-        f.write('# mpest_step4_estimate: predicted time, speed-up and GPU memory per strategy\n')
+        f.write('# MP-Estimator step 4: predicted time, speed-up and GPU memory per strategy\n')
         warn = gpu_warning(ref, tgt)
         if warn:
             f.write('# WARNING = %s\n' % warn)

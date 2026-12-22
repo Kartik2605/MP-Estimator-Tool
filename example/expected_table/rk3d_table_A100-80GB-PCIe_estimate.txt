@@ -1,4 +1,4 @@
-# mpest_step4_estimate: predicted time, speed-up and GPU memory per strategy
+# MP-Estimator step 4: predicted time, speed-up and GPU memory per strategy
 # step1_file = results_table/rk3d_table_step1_kernels.txt
 # step2_file = results_table/rk3d_table_step2_split.txt
 # step3_file = results_table/rk3d_table_step3_scan.txt

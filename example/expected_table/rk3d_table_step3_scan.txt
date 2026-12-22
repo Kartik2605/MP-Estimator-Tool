@@ -1,4 +1,4 @@
-# mpest_step3_scan: per-kernel byte ratios, conversions and memory parts
+# MP-Estimator step 3: per-kernel byte ratios, conversions and memory parts
 # scan_mode = table
 # step1_file = results_table/rk3d_table_step1_kernels.txt
 # step2_file = results_table/rk3d_table_step2_split.txt
