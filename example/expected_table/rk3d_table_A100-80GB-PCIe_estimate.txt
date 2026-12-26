@@ -1,4 +1,4 @@
-# MP-Estimator step 4: predicted time, speed-up and GPU memory per strategy
+# MP-Estimator step 4: predicted time and speed-up per strategy
 # step1_file = results_table/rk3d_table_step1_kernels.txt
 # step2_file = results_table/rk3d_table_step2_split.txt
 # step3_file = results_table/rk3d_table_step3_scan.txt
@@ -8,7 +8,6 @@
 # target_sms = 108
 # target_clock_GHz = 1.41
 # target_cc = 8.0
-# target_mem_GiB = 80
 # target_P64_flops = 9.7459e+12
 # target_P32_flops = 1.9492e+13
 # target_C_cvt_per_s = 2.4365e+12
@@ -25,12 +24,11 @@
 # smp_ghost_bytes_per_stage = 1.1796e+07
 # smp_overhead_s = 5.2302e-05
 # nsteps = 20000
-# ctx_MiB = 1600.0 (default)
-# columns: strategy T_s speedup wall_h persistent_MiB transient_MiB mem_MiB mem_GiB mem_saving_pct fits_target
-DP   4.590688e-03  1.0000      0.026      816.0      48.0     2464.0    2.406    0.00 yes
-SP   2.352378e-03  1.9515      0.013      408.0      24.0     2032.0    1.984   17.53 yes
-AMP  4.079740e-03  1.1252      0.023      672.0      48.0     2320.0    2.266    5.84 yes
-SMP  3.959334e-03  1.1595      0.022      690.6      40.6     2331.2    2.277    5.39 yes
+# columns: strategy T_s speedup wall_h
+DP   4.590688e-03  1.0000      0.026
+SP   2.352378e-03  1.9515      0.013
+AMP  4.079740e-03  1.1252      0.023
+SMP  3.959334e-03  1.1595      0.022
 
 # per-kernel time per launch on the target GPU, s (sorted by DP time per iteration)
 # kernel_columns: kernel n_r t_DP_profile t_DP t_SP t_AMP t_SMP smp_overlap

@@ -34,8 +34,8 @@ cublas_<tile>_<layout>. With DP_MEASURED_S set, every t_r is first scaled by DP_
 
   python3 mpest/step1_profile.py <case folder>
 
-Profile commands (ncu text output; --launch-skip past start-up, --launch-count over >= 2 iterations):
-  ncu --metrics dram__bytes.sum,gpu__time_duration.sum --launch-skip S --launch-count C ./dp_exe > bytes.log
+Profile commands (ncu text output; how to choose S and C: README, Step 1c):
+  ncu --clock-control none --cache-control none --metrics dram__bytes.sum,gpu__time_duration.sum --launch-skip S --launch-count C ./dp_exe > bytes.log
   ncu --metrics sm__sass_thread_inst_executed_op_dadd_pred_on.sum,sm__sass_thread_inst_executed_op_dmul_pred_on.sum,\
 sm__sass_thread_inst_executed_op_dfma_pred_on.sum[,<DMMA metric>] --launch-skip S --launch-count C ./dp_exe > ai.log
 """
@@ -176,15 +176,15 @@ def scale_to_measured(kern, measured):
 
 
 def write(path, c, gpu, eta, rows, window, ncu=None):
-    bw, sms, clk, cc, mem = gpu
+    bw, sms, clk, cc = gpu
     p64 = 2 * CC_RATE[cc][0] * sms * clk * 1e9
     tot = lambda i: sum(r[1] * r[i] for r in rows)
     T = tot(3)
     with open(path, 'w') as f:
         f.write('# MP-Estimator step 1: per-kernel DP split of one timed iteration\n')
         f.write('# bytes_log = %s\n# ai_log = %s\n' % (rel(c, c.BYTES_LOG), rel(c, c.AI_LOG)))
-        f.write('# gpu = %s\n# bw_GBps = %g\n# sms = %d\n# clock_GHz = %g\n# cc = %s\n# mem_GiB = %g\n'
-                % (c.PROFILE_GPU, bw, sms, clk, cc, mem))
+        f.write('# gpu = %s\n# bw_GBps = %g\n# sms = %d\n# clock_GHz = %g\n# cc = %s\n'
+                % (c.PROFILE_GPU, bw, sms, clk, cc))
         f.write('# p64_flops = %.6e\n# p64tc_flops = %.6e\n# eta = %.6f\n' % (p64, p64 * TC64.get(cc, 1), eta))
         if ncu:
             f.write('# dp_measured_s = %.6e\n# T_DP_ncu_s = %.6e\n# time_scale = %.6f\n' % (c.DP_MEASURED_S, ncu[0], ncu[1]))

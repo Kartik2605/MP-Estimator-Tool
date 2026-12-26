@@ -1,4 +1,4 @@
-# MP-Estimator step 3: per-kernel byte ratios, conversions and memory parts
+# MP-Estimator step 3: per-kernel byte ratios and conversions
 # scan_mode = table
 # step1_file = results_table/rk3d_table_step1_kernels.txt
 # step2_file = results_table/rk3d_table_step2_split.txt
@@ -13,18 +13,6 @@
 # f = 0.366834
 # nj_ghost = 3
 # amp_gemm = sgemm
-# mem_persistent_MiB_DP = 816.0
-# mem_transient_MiB_DP = 48.0
-# mem_transient_routine_DP = table
-# mem_persistent_MiB_SP = 408.0
-# mem_transient_MiB_SP = 24.0
-# mem_transient_routine_SP = table
-# mem_persistent_MiB_AMP = 672.0
-# mem_transient_MiB_AMP = 48.0
-# mem_transient_routine_AMP = table
-# mem_persistent_MiB_SMP = 690.6
-# mem_transient_MiB_SMP = 40.6
-# mem_transient_routine_SMP = table
 # kernels = 6
 # unmapped = -
 # columns: kernel mapped jdep trips refs_all refs_cvt rho_SP rho_AMP sigma64 sigma32 rho_SMP cvt_AMP converted_arrays

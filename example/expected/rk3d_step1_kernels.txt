@@ -6,7 +6,6 @@
 # sms = 108
 # clock_GHz = 1.41
 # cc = 8.0
-# mem_GiB = 80
 # p64_flops = 9.745920e+12
 # p64tc_flops = 1.949184e+13
 # eta = 0.820059

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MP-Estimator step 3: what each kernel touches, and the GPU memory of each strategy.
+"""MP-Estimator step 3: what each kernel touches in each strategy.
 
 For every kernel r of step 1 it writes
     trips      product of the loop-nest trip counts
@@ -9,8 +9,6 @@ For every kernel r of step 1 it writes
     sigma64, sigma32   share of the kernel in each SMP sub-domain (N64/NJ, N32/NJ; 1 and 1 without a split loop)
     rho_SMP    = sigma64 + sigma32*rho_SP
     cvt_AMP    FP32<->FP64 conversions per launch in AMP (trips * references to arrays FP32 in AMP, FP64 in DP)
-and per strategy the GPU memory: persistent (device arrays) and transient (largest grid-sized local arrays
-of a routine that runs).
 
 SCAN_MODE = 'fortran'  scans OpenACC Fortran sources. Kernels must be named <routine>_<line> (NVHPC), the line
     being the one of the !$acc directive (or the loop) that starts the kernel. From the DP_DIR sources it reads
@@ -18,9 +16,8 @@ SCAN_MODE = 'fortran'  scans OpenACC Fortran sources. Kernels must be named <rou
     !$acc [enter] data clauses (which arrays live on the GPU) and the loop nest of each kernel. Bounds and
     conditions are evaluated with PARAMS (+ Fortran parameter constants); IF branches ruled out by PARAMS
     flags are skipped. SP = the DP_DIR (or SP_DIR) sources with default real = SP_REAL; AMP = AMP_DIR, where the
-    arrays kept in FP32 are declared real(4); SMP = SMP_FP64_DIR and SMP_FP32_DIR, each sized with
-    SPLIT_DIM = N64 or N32 and routines named <prefix><routine>.
-SCAN_MODE = 'table'    reads KERNEL_TABLE (columns: kernel jdep rho_SP rho_AMP cvt_AMP [trips]) and MEMORY_MIB,
+    arrays kept in FP32 are declared real(4) (a name not declared there keeps its DP kind). SMP needs no source.
+SCAN_MODE = 'table'    reads KERNEL_TABLE (columns: kernel jdep rho_SP rho_AMP cvt_AMP [trips]),
     for codes that are not OpenACC Fortran (CUDA, Kokkos, OpenMP, ...). See README.
 
   python3 mpest/step3_scan.py <case folder>
@@ -35,13 +32,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import case_arg, need, read_header, rel  # noqa: E402
 
 EXPR_SUBS = ()       # set from the case config in run(): (regex, replacement) pairs for bounds and conditions
-STRATS = ('DP', 'SP', 'AMP', 'SMP')
 
 
 # ------------------------------------------------------------------------------------------------
 # Fortran scanning
 DECL = re.compile(r'^\s*(real|integer|double\s+precision|logical|complex)\b(.*?)::(.*)$', re.I)
-ROUT = re.compile(r'^\s*(?:(?:recursive|pure|elemental)\s+)*(subroutine|function|program|module)\s+(\w+)\s*(\(([^)]*)\))?', re.I)
+ROUT = re.compile(r'^\s*(?:(?:recursive|pure|elemental)\s+)*(subroutine|function|program|module)\s+(\w+)', re.I)
 ENDR = re.compile(r'^\s*end\s*(subroutine|function|program|module)\b', re.I)
 ALLOC = re.compile(r'^\s*allocate\s*\((.*)\)\s*$', re.I)
 IFTHEN = re.compile(r'^\s*if\s*\((.*)\)\s*then\s*$', re.I)
@@ -171,7 +167,7 @@ class Source:
         if not self.files:
             sys.exit('no %s sources in %s' % ('/'.join(ext), directory))
         self.default_real = default_real
-        self.decl, self.allocs, self.routines, self.args = {}, [], {}, {}
+        self.decl, self.allocs, self.routines = {}, [], {}
         self.acc, self.params = set(), {}
         for f in self.files:
             self._scan(f)
@@ -189,7 +185,6 @@ class Source:
                 scope = 'module' if m.group(1).lower() == 'module' else m.group(2).lower()
                 if scope != 'module':
                     self.routines.setdefault(scope, path)
-                    self.args[scope] = {x.strip().lower() for x in (m.group(4) or '').split(',')}
                 conds = []
                 continue
             if ENDR.match(t):
@@ -254,16 +249,6 @@ class Source:
             if s:
                 out[n] = max(out.get(n, 0), s)
         return out
-
-    def local_bytes(self, routine, env, points, word=None):
-        """Explicit-shape grid-sized local arrays (>= 1/10 of the grid) of a routine (not dummy arguments)."""
-        tot, big = 0, points / 10
-        for (sc, n), (w, dims) in self.decl.items():
-            if sc == routine and dims and n not in self.args.get(routine, ()):
-                s = dim_size(dims, env)
-                if s and s >= big:
-                    tot += s * (word(sc, n) if word else w)
-        return tot
 
 
 def region(src, kernel, env, split_dim):
@@ -340,8 +325,8 @@ def grid_points(c, env):
     return n
 
 
-def scan_fortran(c, kernels, split, amp_gemm):
-    """Per-kernel rows and per-strategy memory (MiB) from the Fortran sources."""
+def scan_fortran(c, kernels, amp_gemm):
+    """Per-kernel rows from the Fortran sources."""
     ext, skip = c.SOURCE_EXT, tuple(s.lower() for s in c.SKIP_FILES)
     dp, sp = Source(c.DP_DIR, c.DP_REAL, ext, skip), Source(c.SP_DIR, c.SP_REAL, ext, skip)
     amp = Source(c.AMP_DIR, c.AMP_REAL, ext, skip)
@@ -350,7 +335,6 @@ def scan_fortran(c, kernels, split, amp_gemm):
     amp_word = lambda r, n: amp.word(r, n) or dp.word(r, n)     # kinds as declared in the AMP source
     dev = dp.device_arrays(env)
     grid = grid_points(c, env)
-    nj, n64, n32 = split['NJ'], split['N64'], split['N32']
     gemm_rho_amp = 0.5 if amp_gemm == 'sgemm' else 1.0
 
     rows = []
@@ -375,31 +359,11 @@ def scan_fortran(c, kernels, split, amp_gemm):
             r['cvt_AMP'] = rg['trips'] * r['refs_cvt']
         rows.append(r)
 
-    ran = {k.rpartition('_')[0] for k in kernels}
-    mib = 2.0 ** 20
-    mem = {}
-    for s, src, word in (('DP', dp, dp.word), ('SP', sp, sp.word), ('AMP', dp, amp_word)):
-        pers = sum(e * word('module', n) for n, e in dev.items() if word('module', n))
-        locs = [(src.local_bytes(rt, env, grid, word if s == 'AMP' else None), rt) for rt in ran]
-        top = max(locs or [(0, '-')])
-        mem[s] = (pers / mib, top[0] / mib, top[1])
-    pers = trans = 0.0
-    names = []
-    for d, w, prefix, nplanes in ((c.SMP_FP64_DIR, 8, c.SMP_FP64_PREFIX, n64), (c.SMP_FP32_DIR, 4, c.SMP_FP32_PREFIX, n32)):
-        src = Source(d, w, ext, skip)
-        e2 = dict(env, **{c.SPLIT_DIM: nplanes})
-        pers += sum(e * src.word('module', n) for n, e in src.device_arrays(e2).items() if src.word('module', n))
-        locs = [(src.local_bytes(rt, e2, grid_points(c, e2)), rt) for rt in src.routines
-                if rt.startswith(prefix.lower()) and rt[len(prefix):] in ran]
-        top = max(locs or [(0, '-')])          # both sub-domains can be inside their largest routine at once
-        trans += top[0]
-        names.append(top[1])
-    mem['SMP'] = (pers / mib, trans / mib, '+'.join(names))
-    return rows, mem
+    return rows
 
 
 def scan_table(c, kernels):
-    """Per-kernel rows and memory from KERNEL_TABLE and MEMORY_MIB."""
+    """Per-kernel rows from KERNEL_TABLE."""
     need(c.KERNEL_TABLE)
     _, t = read_header(c.KERNEL_TABLE)
     tab = {r[0]: r[1:] for r in t}
@@ -414,15 +378,12 @@ def scan_table(c, kernels):
         rows.append(dict(kernel=k, mapped=1, jdep=int(v[0]), rho_SP=float(v[1]), rho_AMP=float(v[2]),
                          cvt_AMP=float(v[3]), trips=int(float(v[4])) if len(v) > 4 else 0,
                          refs_all=0, refs_cvt=0, converted='-'))
-    if not c.MEMORY_MIB or set(c.MEMORY_MIB) != set(STRATS):
-        sys.exit('table mode needs MEMORY_MIB = {DP: (persistent, transient), SP: ..., AMP: ..., SMP: ...} in MiB')
-    mem = {s: (float(c.MEMORY_MIB[s][0]), float(c.MEMORY_MIB[s][1]), 'table') for s in STRATS}
-    return rows, mem
+    return rows
 
 
-def write(c, split, rows, mem, amp_gemm):
+def write(c, split, rows, amp_gemm):
     with open(c.STEP3_FILE, 'w') as f:
-        f.write('# MP-Estimator step 3: per-kernel byte ratios, conversions and memory parts\n')
+        f.write('# MP-Estimator step 3: per-kernel byte ratios and conversions\n')
         f.write('# scan_mode = %s\n' % c.SCAN_MODE)
         f.write('# step1_file = %s\n# step2_file = %s\n' % (rel(c, c.STEP1_FILE), rel(c, c.STEP2_FILE)))
         f.write('# grid = %s\n# split_dim = %s\n# nblocks = %d\n'
@@ -434,10 +395,6 @@ def write(c, split, rows, mem, amp_gemm):
         f.write('# NJ_split = %s\n# N64 = %d\n# N32 = %d\n# f = %s\n# nj_ghost = %s\n'
                 % (split.get('NJ_split', '-'), split['N64'], split['N32'], split.get('f', '-'), split.get('nj_ghost', '-')))
         f.write('# amp_gemm = %s\n' % amp_gemm)
-        for s in STRATS:
-            p, t, rt = mem[s]
-            f.write('# mem_persistent_MiB_%s = %.1f\n# mem_transient_MiB_%s = %.1f\n# mem_transient_routine_%s = %s\n'
-                    % (s, p, s, t, s, rt))
         f.write('# kernels = %d\n# unmapped = %s\n' % (len(rows), ','.join(r['kernel'] for r in rows if not r['mapped']) or '-'))
         f.write('# columns: kernel mapped jdep trips refs_all refs_cvt rho_SP rho_AMP sigma64 sigma32 rho_SMP '
                 'cvt_AMP converted_arrays\n')
@@ -458,14 +415,14 @@ def run(c):
     if split['NJ'] != c.PARAMS[c.SPLIT_DIM]:
         sys.exit('step 2 split is for NJ = %d but PARAMS[%r] = %d' % (split['NJ'], c.SPLIT_DIM, c.PARAMS[c.SPLIT_DIM]))
     if c.SCAN_MODE == 'fortran':
-        need(c.DP_DIR, c.SP_DIR, c.AMP_DIR, c.SMP_FP64_DIR, c.SMP_FP32_DIR)
-        if not all((c.DP_DIR, c.AMP_DIR, c.SMP_FP64_DIR, c.SMP_FP32_DIR)):
-            sys.exit('fortran mode needs DP_DIR, AMP_DIR, SMP_FP64_DIR and SMP_FP32_DIR')
+        need(c.DP_DIR, c.SP_DIR, c.AMP_DIR)
+        if not (c.DP_DIR and c.AMP_DIR):
+            sys.exit('fortran mode needs DP_DIR and AMP_DIR')
         amp_gemm = (c.AMP_GEMM or amp_gemm_of(c.AMP_DIR, c.SOURCE_EXT)).lower()
-        rows, mem = scan_fortran(c, kernels, split, amp_gemm)
+        rows = scan_fortran(c, kernels, amp_gemm)
     elif c.SCAN_MODE == 'table':
         amp_gemm = (c.AMP_GEMM or 'sgemm').lower()
-        rows, mem = scan_table(c, kernels)
+        rows = scan_table(c, kernels)
     else:
         sys.exit("SCAN_MODE must be 'fortran' or 'table'")
     if amp_gemm not in ('sgemm', 'dgemm'):
@@ -474,15 +431,13 @@ def run(c):
     for r in rows:
         r['sigma64'], r['sigma32'] = (n64 / nj, n32 / nj) if r['jdep'] else (1.0, 1.0)
         r['rho_SMP'] = r['sigma64'] + r['sigma32'] * r['rho_SP']
-    write(c, split, rows, mem, amp_gemm)
+    write(c, split, rows, amp_gemm)
     print('step 3 (%s): %d kernels (%d unmapped), AMP GEMM %s -> %s'
           % (c.SCAN_MODE, len(rows), sum(1 - r['mapped'] for r in rows), amp_gemm, c.STEP3_FILE))
-    for s in STRATS:
-        print('  %-3s persistent %8.1f MiB   transient %7.1f MiB  (%s)' % (s, *mem[s]))
     unm = [r['kernel'] for r in rows if not r['mapped'] and not r['kernel'].startswith('cublas_')]
     if unm:
         print('  ! not found in the source (rho_SP 0.5, rho_AMP 1 assumed): ' + ', '.join(unm))
-    return rows, mem
+    return rows
 
 
 if __name__ == '__main__':

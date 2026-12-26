@@ -15,21 +15,21 @@ CC_RATE = {'7.0': (32, 64, 16, 2048), '7.5': (2, 64, 2, 1024), '8.0': (32, 64, 1
            '10.0': (64, 128, 16, 2048), '12.0': (2, 128, 2, 1536)}
 # FP64 tensor-core (DMMA) rate / FP64 FMA rate; 1 where DMMA runs at the FP64 rate or on the FP64 units.
 TC64 = {'8.0': 2, '9.0': 2}
-# name: (DRAM GB/s, SMs, boost GHz, compute capability, memory GiB). Add your GPU here, or use 'custom'.
+# name: (DRAM GB/s, SMs, boost GHz, compute capability). Add your GPU here, or use 'custom'.
 GPUS = {
-    'V100-PCIe-32GB': (900, 80, 1.38, '7.0', 32),
-    'V100-SXM2-32GB': (900, 80, 1.53, '7.0', 32),
-    'A100-40GB-PCIe': (1555, 108, 1.41, '8.0', 40),
-    'A100-80GB-PCIe': (1935, 108, 1.41, '8.0', 80),
-    'A100-80GB-SXM':  (2039, 108, 1.41, '8.0', 80),
-    'H100-PCIe':      (2000, 114, 1.755, '9.0', 80),
-    'H100-SXM':       (3350, 132, 1.98, '9.0', 80),
-    'H200-SXM5-141GB': (4800, 132, 1.98, '9.0', 141),
-    'B200-SXM6-180GB': (8000, 148, 1.965, '10.0', 180),
-    'RTX6000-Ada':    (960, 142, 2.505, '8.9', 48),
-    'L40S':           (864, 142, 2.52, '8.9', 48),
-    'RTX-A6000':      (768, 84, 1.80, '8.6', 48),
-    'RTXPRO6000-Blackwell-Server': (1597, 188, 2.617, '12.0', 96),
+    'V100-PCIe-32GB': (900, 80, 1.38, '7.0'),
+    'V100-SXM2-32GB': (900, 80, 1.53, '7.0'),
+    'A100-40GB-PCIe': (1555, 108, 1.41, '8.0'),
+    'A100-80GB-PCIe': (1935, 108, 1.41, '8.0'),
+    'A100-80GB-SXM':  (2039, 108, 1.41, '8.0'),
+    'H100-PCIe':      (2000, 114, 1.755, '9.0'),
+    'H100-SXM':       (3350, 132, 1.98, '9.0'),
+    'H200-SXM5-141GB': (4800, 132, 1.98, '9.0'),
+    'B200-SXM6-180GB': (8000, 148, 1.965, '10.0'),
+    'RTX6000-Ada':    (960, 142, 2.505, '8.9'),
+    'L40S':           (864, 142, 2.52, '8.9'),
+    'RTX-A6000':      (768, 84, 1.80, '8.6'),
+    'RTXPRO6000-Blackwell-Server': (1597, 188, 2.617, '12.0'),
 }
 
 # ===================================== CASE CONFIG ===================================
@@ -38,8 +38,8 @@ DEFAULTS = dict(
     CASE_NAME='case',         # label used in output file names
     PROFILE_GPU=None,         # GPU the ncu logs were taken on: a name from GPUS, or 'custom'
     TARGET_GPU=None,          # GPU to predict for; None -> PROFILE_GPU
-    CUSTOM_PROFILE_GPU=dict(bw=None, sms=None, clock=None, cc=None, mem=None),  # GB/s, count, GHz, '8.0', GiB
-    CUSTOM_TARGET_GPU=dict(bw=None, sms=None, clock=None, cc=None, mem=None),
+    CUSTOM_PROFILE_GPU=dict(bw=None, sms=None, clock=None, cc=None),  # GB/s, count, GHz, '8.0'
+    CUSTOM_TARGET_GPU=dict(bw=None, sms=None, clock=None, cc=None),
     OUTPUT_DIR='results',
     PARAMS={},                # case parameters: grid sizes, flags, ... (names as in the source code)
     GRID_DIMS=None,           # names in PARAMS of the grid sizes, e.g. ('nx', 'ny', 'nz')
@@ -60,7 +60,7 @@ DEFAULTS = dict(
     NJ_SPLIT=None,            # fixed split plane (overrides SPLIT_CUTOFF)
     NJ_GHOST=3,               # ghost planes on each side of the split
     # --- step 3: what each kernel touches ---
-    SCAN_MODE='fortran',      # 'fortran' (scan OpenACC Fortran source) or 'table' (KERNEL_TABLE + MEMORY_MIB)
+    SCAN_MODE='fortran',      # 'fortran' (scan OpenACC Fortran source) or 'table' (KERNEL_TABLE)
     DP_DIR=None,              # DP source folder
     DP_REAL=8,                # bytes of default `real` in the DP build (8 with -r8)
     SP_DIR=None,              # SP source folder; None -> DP_DIR
@@ -68,25 +68,17 @@ DEFAULTS = dict(
     AMP_DIR=None,             # AMP source folder (some arrays declared real(4))
     AMP_REAL=8,
     AMP_GEMM=None,            # 'sgemm' or 'dgemm' for AMP cuBLAS calls; None -> detected from the AMP source
-    SMP_FP64_DIR=None,        # SMP source of the FP64 sub-domain
-    SMP_FP32_DIR=None,        # SMP source of the FP32 sub-domain
-    SMP_FP64_PREFIX='',       # routine-name prefix in the SMP FP64 source ('' if none)
-    SMP_FP32_PREFIX='',
     SOURCE_EXT=('.F90', '.f90'),
     SKIP_FILES=(),            # substrings of file names to ignore (old copies, ...)
     EXPR_SUBS=(),             # (regex, replacement) applied to bounds/conditions before they are evaluated
     KERNEL_TABLE=None,        # table mode: per-kernel file (see README)
-    MEMORY_MIB=None,          # table mode: {'DP': (persistent, transient), 'SP': ..., 'AMP': ..., 'SMP': ...}
     # --- step 4 ---
     NSTEPS=None,              # iterations for wall time; None -> no wall time
-    DP_PEAK_MEM_MIB=None,     # measured DP peak GPU memory, MiB; None -> CTX_MIB
-    CTX_MIB=1600,             # CUDA/OpenACC context + runtime pools, MiB
     HALO_VARS=5,              # variables exchanged across the SMP split per ghost point
     HALO_BYTES=8 + 4,         # bytes per exchanged value (one FP64 and one FP32 copy)
     T_LAUNCH=5e-6,            # s, kernel launch latency
 )
-PATH_KEYS = ('BYTES_LOG', 'AI_LOG', 'SPLIT_FILE', 'DP_DIR', 'SP_DIR', 'AMP_DIR', 'SMP_FP64_DIR', 'SMP_FP32_DIR',
-             'KERNEL_TABLE', 'OUTPUT_DIR')
+PATH_KEYS = ('BYTES_LOG', 'AI_LOG', 'SPLIT_FILE', 'DP_DIR', 'SP_DIR', 'AMP_DIR', 'KERNEL_TABLE', 'OUTPUT_DIR')
 CFG_NAME = 'estimator_cfg.py'
 
 
@@ -130,11 +122,11 @@ def load_cfg(case, mkdir=True):
 
 
 def gpu_spec(name, custom):
-    """(bw GB/s, SMs, clock GHz, cc, mem GiB) of a GPU from GPUS, or of the custom dict."""
+    """(bw GB/s, SMs, clock GHz, cc) of a GPU from GPUS, or of the custom dict."""
     if name == 'custom':
         if None in (custom['bw'], custom['sms'], custom['clock'], custom['cc']):
             sys.exit('custom GPU needs bw, sms, clock and cc')
-        g = (custom['bw'], custom['sms'], custom['clock'], str(custom['cc']), custom['mem'] or 0)
+        g = (custom['bw'], custom['sms'], custom['clock'], str(custom['cc']))
     elif name in GPUS:
         g = GPUS[name]
     else:

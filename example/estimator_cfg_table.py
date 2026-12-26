@@ -21,11 +21,4 @@ SPLIT_CUTOFF = 0.0
 
 SCAN_MODE = 'table'
 KERNEL_TABLE = 'kernels_table.txt'  # per kernel: jdep rho_SP rho_AMP cvt_AMP [trips]
-MEMORY_MIB = {                      # (persistent, transient) GPU memory of each strategy, MiB
-    'DP':  (816.0, 48.0),
-    'SP':  (408.0, 24.0),
-    'AMP': (672.0, 48.0),
-    'SMP': (690.6, 40.6),
-}
-
 NSTEPS = 20000

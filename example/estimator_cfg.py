@@ -28,10 +28,6 @@ NJ_GHOST = 3
 SCAN_MODE = 'fortran'
 DP_DIR = 'rk3d_source/dp'            # built with -r8: default real = 8 bytes (DP_REAL); SP = same source, real = 4
 AMP_DIR = 'rk3d_source/amp'          # rhs and visc declared real(4)
-SMP_FP64_DIR = 'rk3d_source/smp_fp64'
-SMP_FP32_DIR = 'rk3d_source/smp_fp32'
-SMP_FP64_PREFIX = 'fp64_'           # SMP routine names: fp64_compute_rhs, fp32_compute_rhs, ...
-SMP_FP32_PREFIX = 'fp32_'
 
 # step 4
 NSTEPS = 20000                      # iterations of a full run, for the wall time
