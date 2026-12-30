@@ -1,0 +1,21 @@
+launches per time step = 46
+setup launches         = 0
+ncu window             = --launch-skip 920 --launch-count 138   (3 steps after 20 warm-up steps)
+
+     3  compute_fluxes_210
+     3  compute_fluxes_238
+     3  compute_fluxes_266
+     3  compute_gradients_119
+     3  compute_primitives_24
+     3  compute_rhs_303
+     3  compute_visc_102
+     3  set_bcs_45
+     3  set_bcs_62
+     3  set_bcs_79
+     3  set_gradient_bcs_142
+     3  set_gradient_bcs_165
+     3  set_gradient_bcs_188
+     3  update_solution_328
+     2  monitoring_349
+     1  save_old_7
+     1  write_statistics_368

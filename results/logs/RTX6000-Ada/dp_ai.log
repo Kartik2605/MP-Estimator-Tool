@@ -1,0 +1,1523 @@
+==PROF== Connected to process 1395620 (/home1/Kartik/Estimator_channel_example/channel/channel_fp64)
+ half channel, build fp64, grid 256 x 256 x 256, dt  5.766E-04
+ step        1  time    0.0006  residuals   1.022E-01  2.203E-01
+==PROF== Profiling "save_old_7" - 0 (1/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 1 (2/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 2 (3/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 3 (4/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 4 (5/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 5 (6/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 6 (7/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 7 (8/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 8 (9/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 9 (10/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 10 (11/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 11 (12/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 12 (13/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 13 (14/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 14 (15/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 15 (16/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 16 (17/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 17 (18/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 18 (19/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 19 (20/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 20 (21/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 21 (22/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 22 (23/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 23 (24/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 24 (25/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 25 (26/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 26 (27/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 27 (28/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 28 (29/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 29 (30/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 30 (31/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 31 (32/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 32 (33/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 33 (34/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 34 (35/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 35 (36/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 36 (37/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 37 (38/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 38 (39/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 39 (40/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 40 (41/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 41 (42/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 42 (43/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 43 (44/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 44 (45/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "write_statistics_368" - 45 (46/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "save_old_7" - 46 (47/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 47 (48/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 48 (49/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 49 (50/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 50 (51/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 51 (52/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 52 (53/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 53 (54/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 54 (55/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 55 (56/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 56 (57/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 57 (58/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 58 (59/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 59 (60/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 60 (61/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 61 (62/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 62 (63/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 63 (64/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 64 (65/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 65 (66/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 66 (67/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 67 (68/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 68 (69/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 69 (70/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 70 (71/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 71 (72/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 72 (73/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 73 (74/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 74 (75/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 75 (76/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 76 (77/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 77 (78/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 78 (79/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 79 (80/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 80 (81/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 81 (82/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 82 (83/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 83 (84/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 84 (85/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 85 (86/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 86 (87/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 87 (88/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 88 (89/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 89 (90/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 90 (91/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "write_statistics_368" - 91 (92/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "save_old_7" - 92 (93/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 93 (94/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 94 (95/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 95 (96/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 96 (97/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 97 (98/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 98 (99/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 99 (100/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 100 (101/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 101 (102/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 102 (103/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 103 (104/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 104 (105/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 105 (106/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 106 (107/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 107 (108/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 108 (109/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 109 (110/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 110 (111/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 111 (112/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 112 (113/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 113 (114/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 114 (115/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 115 (116/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 116 (117/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 117 (118/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 118 (119/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 119 (120/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 120 (121/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 121 (122/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 122 (123/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 123 (124/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 124 (125/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 125 (126/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 126 (127/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 127 (128/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 128 (129/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 129 (130/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 130 (131/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 131 (132/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 132 (133/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 133 (134/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 134 (135/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 135 (136/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 136 (137/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "write_statistics_368" - 137 (138/138): 0%....50%....100% - 1 pass
+==PROF== Trying to shutdown target application
+[1395620] channel_fp64@127.0.0.1
+  save_old_7 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  monitoring_349 (65535, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst  1,66,45,890
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst  3,35,54,432
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  monitoring_349 (2, 1, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     1,31,070
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  write_statistics_368 (256, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst  3,37,49,504
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst  6,72,74,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst       32,768
+    ------------------------------------------------- ----------- ------------
+
+  save_old_7 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  monitoring_349 (65535, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst  1,66,45,890
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst  3,35,54,432
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  monitoring_349 (2, 1, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     1,31,070
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  write_statistics_368 (256, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst  3,37,49,504
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst  6,72,74,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst       32,768
+    ------------------------------------------------- ----------- ------------
+
+  save_old_7 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 21,81,03,808
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,42,17,728
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst     3,27,680
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst     1,31,072
+    ------------------------------------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 56,67,25,896
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 78,99,82,152
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 13,73,88,096
+    ------------------------------------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 25,16,58,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 15,09,94,944
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     3,93,216
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 30,31,69,536
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 28,63,26,784
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 38,73,83,296
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst 32,00,12,288
+    ------------------------------------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst 26,84,35,456
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 18,45,49,376
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst 16,77,72,160
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst  8,38,86,080
+    ------------------------------------------------- ----------- ------------
+
+  monitoring_349 (65535, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst  1,66,45,890
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst  3,35,54,432
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  monitoring_349 (2, 1, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst     1,31,070
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst            0
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst            0
+    ------------------------------------------------- ----------- ------------
+
+  write_statistics_368 (256, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Section: Command line profiler metrics
+    ------------------------------------------------- ----------- ------------
+    Metric Name                                       Metric Unit Metric Value
+    ------------------------------------------------- ----------- ------------
+    sm__sass_thread_inst_executed_op_dadd_pred_on.sum        inst  3,37,49,504
+    sm__sass_thread_inst_executed_op_dfma_pred_on.sum        inst  6,72,74,240
+    sm__sass_thread_inst_executed_op_dmul_pred_on.sum        inst       32,768
+    ------------------------------------------------- ----------- ------------
+

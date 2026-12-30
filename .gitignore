@@ -1,4 +1,13 @@
 __pycache__/
 *.pyc
-results/
-results_table/
+results/*
+!/results/
+!/results/logs/
+!/results/results_comp/
+channel/build/
+channel/channel_fp64
+channel/channel_fp32
+channel/channel_amp
+channel/channel_smp
+channel/rk_time_*.txt
+channel/mean_profile_*.txt

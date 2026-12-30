@@ -1,6 +1,6 @@
-"""MP-Estimator, shared parts: GPU table, case config, step-file reader.
+"""MP-Estimator, shared parts: GPU table, case config, output-file reader.
 
-Every step reads one case config, estimator_cfg.py (a Python file of UPPER_CASE assignments).
+Every script reads one case config, estimator_cfg.py (a Python file of UPPER_CASE assignments).
 Keys left out take the defaults in DEFAULTS below; relative paths are taken from the config's folder.
 """
 import os
@@ -46,20 +46,20 @@ DEFAULTS = dict(
     SPLIT_DIM=None,           # name in PARAMS of the grid size along the SMP split, e.g. 'ny'
     NBLOCKS=1,                # grid blocks (multi-block grids); every block has the GRID_DIMS sizes
     RK_STAGES=1,              # sub-steps (e.g. Runge-Kutta stages) per iteration
-    # --- step 1: ncu logs of the all-FP64 (DP) run ---
+    # --- kernel_profile: ncu logs of the all-FP64 (DP) run ---
     BYTES_LOG=None,           # ncu log: dram__bytes.sum, gpu__time_duration.sum
     AI_LOG=None,              # ncu log: FP64 dadd/dmul/dfma (+ DMMA) counts; None if not profiled
     ITER_OUTSIDE=None,        # comma list of routines launched outside the timed iteration (marker mode)
     ITER_STAGE_KERNEL=None,   # routine launched exactly once per sub-step (marker mode)
     LOG_ITERATIONS=None,      # count mode: the log holds exactly this many whole iterations
     DP_MEASURED_S=None,       # measured DP time per iteration, s; None -> ncu durations as they are
-    # --- step 2: SMP split ---
+    # --- domain_split: SMP split ---
     SPLIT_FILE=None,          # indicator file; None -> NJ_SPLIT with NJ = PARAMS[SPLIT_DIM]
     SPLIT_FORMAT='text',      # 'text' (two columns: plane, max indicator) or 'fortran' (unformatted 3D field)
     SPLIT_CUTOFF=None,        # planes whose max indicator is below this go to FP32
     NJ_SPLIT=None,            # fixed split plane (overrides SPLIT_CUTOFF)
     NJ_GHOST=3,               # ghost planes on each side of the split
-    # --- step 3: what each kernel touches ---
+    # --- source_scan: what each kernel touches ---
     SCAN_MODE='fortran',      # 'fortran' (scan OpenACC Fortran source) or 'table' (KERNEL_TABLE)
     DP_DIR=None,              # DP source folder
     DP_REAL=8,                # bytes of default `real` in the DP build (8 with -r8)
@@ -72,7 +72,7 @@ DEFAULTS = dict(
     SKIP_FILES=(),            # substrings of file names to ignore (old copies, ...)
     EXPR_SUBS=(),             # (regex, replacement) applied to bounds/conditions before they are evaluated
     KERNEL_TABLE=None,        # table mode: per-kernel file (see README)
-    # --- step 4 ---
+    # --- estimate ---
     NSTEPS=None,              # iterations for wall time; None -> no wall time
     HALO_VARS=5,              # variables exchanged across the SMP split per ghost point
     HALO_BYTES=8 + 4,         # bytes per exchanged value (one FP64 and one FP32 copy)
@@ -113,8 +113,8 @@ def load_cfg(case, mkdir=True):
         sys.exit('%s: PARAMS needs the GRID_DIMS %s, and SPLIT_DIM must be one of them' % (path, ', '.join(c.GRID_DIMS)))
     n = c.CASE_NAME
     tgt = '' if c.TARGET_GPU == c.PROFILE_GPU else '_to_' + c.TARGET_GPU
-    for k, name in (('STEP1_FILE', n + '_step1_kernels.txt'), ('STEP2_FILE', n + '_step2_split.txt'),
-                    ('STEP3_FILE', n + '_step3_scan.txt'), ('ESTIMATE_FILE', '%s_%s%s_estimate.txt' % (n, c.PROFILE_GPU, tgt))):
+    for k, name in (('PROFILE_OUT', n + '_kernels.txt'), ('SPLIT_OUT', n + '_split.txt'),
+                    ('SCAN_OUT', n + '_scan.txt'), ('ESTIMATE_OUT', '%s_%s%s_estimate.txt' % (n, c.PROFILE_GPU, tgt))):
         c[k] = os.path.join(c.OUTPUT_DIR, name)
     if mkdir:
         os.makedirs(c.OUTPUT_DIR, exist_ok=True)

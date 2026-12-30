@@ -1,0 +1,13 @@
+&channel
+  nx = 256, ny = 256, nz = 256   ! 16.8 million cells; the FP64 build needs about 6.5 GB of GPU memory
+  nsteps = 5000                  ! time steps
+  nskip  = 100                   ! first steps left out of the mean time per iteration calculation
+  nstat  = 0                     ! the flow averaging (mean_profile_*.txt) start after this step
+  nprint = 500
+  re = 2800.0, mach = 0.3        ! bulk Reynolds and Mach number (friction Reynolds number about 180)
+  force = 0.00413                ! driving force = wall shear stress
+  cfl = 1.5
+/
+&smp
+  nj_split = 128                 ! SMP build: planes 1 to nj_split in FP64, the rest in FP32. Use NJ_split from the estimator
+/

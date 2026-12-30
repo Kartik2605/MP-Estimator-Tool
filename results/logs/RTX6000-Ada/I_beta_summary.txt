@@ -1,0 +1,21 @@
+# I = FP64 operations / DRAM bytes (dadd + dmul + 2 dfma);  beta = DRAM bytes / (peak bandwidth x time)
+# RTX6000-Ada, peak bandwidth 960 GB/s; values per time step, all kernels of the step
+kernel                       launches         FLOP        bytes    time_ms        I    beta
+compute_rhs_303                     3   2.1643e+09   8.5000e+09     9.7500   0.2546  0.9081
+update_solution_328                 3   1.2583e+09   8.0167e+09     9.1800   0.1570  0.9097
+compute_fluxes_210                  3   4.1433e+09   6.4500e+09     7.9100   0.6424  0.8494
+compute_fluxes_238                  3   3.6380e+09   6.5400e+09     7.6533   0.5563  0.8901
+compute_fluxes_266                  3   4.1433e+09   6.5267e+09     7.6433   0.6348  0.8895
+compute_visc_102                    3   6.8522e+09   7.5597e+08     7.0800   9.0642  0.1112
+compute_gradients_119               3   2.4663e+09   4.9500e+09     6.1967   0.4982  0.8321
+compute_primitives_24               3   1.7113e+09   4.4800e+09     5.6400   0.3820  0.8274
+save_old_7                          1   0.0000e+00   1.2933e+09     1.6000   0.0000  0.8420
+set_gradient_bcs_142                3   0.0000e+00   2.6911e+08     0.6806   0.0000  0.4119
+write_statistics_368                1   1.6833e+08   5.4161e+08     0.6234   0.3108  0.9050
+set_bcs_45                          3   0.0000e+00   1.9803e+08     0.4270   0.0000  0.4831
+monitoring_349                      2   8.3886e+07   3.0461e+08     0.4050   0.2754  0.7834
+set_gradient_bcs_165                3   0.0000e+00   3.0360e+07     0.0748   0.0000  0.4225
+set_bcs_79                          3   3.3423e+06   2.6183e+07     0.0636   0.1277  0.4290
+set_gradient_bcs_188                3   1.1796e+06   1.7253e+07     0.0476   0.0684  0.3775
+set_bcs_62                          3   0.0000e+00   1.7850e+07     0.0357   0.0000  0.5201
+TOTAL                              46   2.6634e+10   4.8918e+10    65.0111   0.5445  0.7838

@@ -1,0 +1,13 @@
+ half channel, build fp32, grid 256 x 256 x 256, dt  5.766E-04
+ step        1  time    0.0006  residuals   1.022E-01  2.203E-01
+ step      500  time    0.2883  residuals   5.163E-02  1.667E-01
+ step     1000  time    0.5766  residuals   6.717E-02  1.342E-01
+ step     1500  time    0.8649  residuals   1.029E-01  1.973E-01
+ step     2000  time    1.1532  residuals   3.210E-02  1.599E-01
+ step     2500  time    1.4415  residuals   8.430E-02  1.263E-01
+ step     3000  time    1.7298  residuals   8.140E-02  2.040E-01
+ step     3500  time    2.0181  residuals   2.320E-02  1.772E-01
+ step     4000  time    2.3064  residuals   8.541E-02  1.070E-01
+ step     4500  time    2.5947  residuals   7.146E-02  1.920E-01
+ step     5000  time    2.8830  residuals   4.113E-02  1.690E-01
+ RK loop:    29.7654 ms per step (std   0.6559 ms)

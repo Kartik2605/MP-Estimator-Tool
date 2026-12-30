@@ -15,31 +15,195 @@ solver, problem and GPU. Confirm any saving it predicts by measurement.
 
 Requirements: Python ≥ 3.8 (standard library only) for the estimator; an NVIDIA GPU with Nsight Compute (`ncu`) for the profile.
 
+## Contents
+
+- [Quick start](#quick-start)
+- [The channel-flow case](#the-channel-flow-case): the solver, how to run it, and the DNS reference data
+- [The framework](#the-framework): the six steps, with what to do in each
+- [Config reference](#config-reference), [limits](#limits), [files](#files)
+
 ## Quick start
 
+`channel/` is a small GPU solver to try the estimator on. You need an NVIDIA GPU, the NVIDIA HPC SDK (`nvfortran`, `ncu`,
+`nsys`) and permission to read the GPU counters (the script asks for `sudo` if needed). For an RTX 6000 Ada:
+
 ```bash
-python3 mpest/run.py example                          # source-scan mode (OpenACC Fortran)
-python3 mpest/run.py example/estimator_cfg_table.py   # table mode (any language)
-python3 tests/test_example.py                         # compares both with example/expected*/
+cd channel
+make GPU=cc89                        # V100: cc70, A100: cc80, H100/H200: cc90
+bash profile_gpu.sh RTX6000-Ada      # launches per step, I and beta
+bash measure_time.sh RTX6000-Ada     # measured time per step of FP64, FP32, AMP and SMP
 ```
 
-`example/` is RK3D, a small synthetic 3-stage Runge–Kutta case with its source and ncu logs, so no GPU is needed.
-It prints:
-
-```
-         s/iter  speed-up      wall h
-DP       0.0046     1.00x        0.03
-SP       0.0024     1.95x        0.01
-AMP      0.0041     1.13x        0.02
-SMP      0.0040     1.16x        0.02
-```
+Then [find the SMP split](#find-the-smp-split) and [run the estimator](#estimate-and-compare-the-times).
 
 **For your own solver:**
 
 1. Run the case in FP32. If FP32 is accurate enough, stop here ([below](#before-you-start-is-fp32-enough)).
 2. Profile the FP64 build with `ncu` ([Step 1c](#1c-roofline-profile-of-the-fp64-solver)).
-3. Copy `example/estimator_cfg.py` into a new case folder and edit it ([config reference](#config-reference)).
+3. Copy `channel/estimator_cfg.py` into a new case folder and edit it ([config reference](#config-reference)).
 4. Run `python3 mpest/run.py <case folder>`.
+
+---
+
+## The channel-flow case
+
+Turbulent flow over a wall, 3D and compressible, in OpenACC Fortran. No mesh file is needed.
+
+| | |
+|---|---|
+| domain | 2π × 1 × π (streamwise, wall-normal, spanwise), in channel half-heights |
+| boundaries | no-slip isothermal wall at the bottom, symmetry plane at the top (half a channel), periodic in the other two directions |
+| flow | Mach 0.3, bulk Reynolds number 2800, friction Reynolds number about 180, driven by a constant force |
+| method | second-order finite volume, three-stage Runge–Kutta |
+| default grid | 256³ cells, uniform along the wall and stretched towards it. FP64 needs about 6.5 GB of GPU memory |
+
+| folder in `channel/` | what it is |
+|---|---|
+| `SP_DP/` | one source for FP64 and FP32: compiled with `-r8` it is FP64, without it FP32 |
+| `AMP/` | conservative variables, right-hand side, fluxes and velocity gradients declared `real(4)`, the rest FP64. Only `channel_fields.F90` differs from `SP_DP/` |
+| `SMP/FP64/` | the planes next to the wall, `j = 1 .. nj_split`, in FP64 |
+| `SMP/FP32/` | the other planes, in FP32 |
+| `SMP/` | main program, grid, and the exchange between the two parts |
+| `reference/` | DNS data to check the flow against |
+
+**How SMP works:** both parts run at the same time on one GPU, on two OpenACC queues. Once per Runge–Kutta stage they
+wait for each other and swap one layer of cells, converted to the precision of the receiver.
+
+### Compile
+
+`make GPU=cc89` builds all four programs: `channel_fp64`, `channel_fp32`, `channel_amp` and `channel_smp`. For only one, name it:
+`make smp GPU=cc89`. Compile again on each GPU type. Grid and number of steps are in `input.nml`.
+
+### Profile
+
+```bash
+bash profile_gpu.sh RTX6000-Ada      # V100: V100-PCIe-32GB or V100-SXM2-32GB
+```
+
+Start it as a normal user. It calls `sudo` for `ncu` only if the counters are restricted, so the logs stay yours. If `ncu` or
+`nsys` is not in your `PATH`, or to pick a GPU:
+
+```bash
+CUDA_VISIBLE_DEVICES=1 NCU=/usr/local/cuda-12.6/bin/ncu NSYS=/usr/local/cuda-12.6/bin/nsys bash profile_gpu.sh RTX6000-Ada
+```
+
+**Output, in `results/logs/<GPU>/`:**
+
+- `gpu.txt`: GPU name, driver version, maximum clock and `ncu` version.
+- `launch_summary.txt`: kernel launches per time step, from two short `nsys` runs, and the window of launches used for `ncu`.
+- `dp_ai.log`: `ncu` log with the FP64 additions, multiplications and fused multiply-adds of every launch. The estimator reads it.
+- `dp_bytes.log`: `ncu` log with the DRAM bytes and the time of every launch. The estimator reads it.
+- `I_beta_summary.txt`: launches, FP64 operations, bytes, time, I and β per time step, for each kernel and in total.
+
+I = FP64 operations / DRAM bytes, and β = DRAM bytes / (peak bandwidth × time). These totals cover **every** kernel of the
+step. The estimator leaves out the two kernels outside the timer and divides β by the achievable fraction η
+([Step 2](#step-2---decomposition-of-kernel-time)), so its totals differ slightly.
+
+### Measure the time
+
+`bash measure_time.sh RTX6000-Ada` runs the four builds one after the other. Nothing else may run on the GPU.
+
+**Output** (`<build>` is `fp64`, `fp32`, `amp` or `smp`):
+
+- `results/logs/<GPU>/rk_time_<build>.txt`: **the measured time.** The header gives the mean time per step (`mean_s`), the
+  standard deviation and the minimum, in seconds. Below it is the time of every step.
+- `results/logs/<GPU>/run_<build>.log`: screen output of the run: grid, residuals, and the mean time per step in ms.
+- `results/mean_profile_<build>.txt`: mean velocity and Reynolds stresses against y+, for the [DNS check](#check-the-flow-against-the-dns).
+- `channel/log_omega_max.txt`: written by the FP64 build only, used to [find the SMP split](#find-the-smp-split).
+
+**What is timed:** the three Runge–Kutta stages and the residual monitoring, once per step, after all GPU kernels have
+finished. Saving the old solution, the flow statistics and file output are not included. The first 100 steps are left out of the mean.
+
+### Find the SMP split
+
+The split needs a *developed* flow, and the 5000-step timing run is too short for that. Only `ny` has to match, so use a
+coarse grid in x and z:
+
+1. In `input.nml` set `nx = 64, ny = 256, nz = 64, nsteps = 250000`. The run must pass time 160 (printed in the log):
+   the initial turbulence first dies down (time 50 to 100) and only then recovers to its final level.
+2. Run `./channel_fp64`. It writes `log_omega_max.txt` in `channel/`: the plane maximum of log10(strain rate) for each `j`.
+3. Look at the file and set `SPLIT_CUTOFF` in `estimator_cfg.py`. **Then restore `input.nml`.**
+4. Run the estimator (next section). It prints `NJ_split`. Put this number in `input.nml` as `nj_split` and time the SMP build
+   again: `bash measure_time.sh RTX6000-Ada smp`.
+
+Every complete FP64 run overwrites `log_omega_max.txt`, so do this after the timing runs. `nj_split = 128` in `input.nml` is only
+a starting value.
+
+### Estimate and compare the times
+
+Set `gpu` in `channel/estimator_cfg.py`, then from the repository root:
+
+```bash
+python3 mpest/run.py channel
+grep mean_s results/logs/RTX6000-Ada/rk_time_*.txt
+```
+
+The first command prints the estimated times, the second one the measured times.
+
+**Output of the estimator, in `results/estimates/<GPU>/`:**
+
+- `channel_<GPU>_estimate.txt`: **the result.** Time per step and speed-up of FP64 (`DP`), FP32 (`SP`), AMP and SMP, then the
+  time of each kernel.
+- `channel_kernels.txt`: the profiled FP64 time of each kernel, split into memory, arithmetic and latency, with its I and β.
+- `channel_split.txt`: the SMP split: `NJ_split`, the number of FP64 and FP32 planes, and the FP32 fraction `f`.
+- `channel_scan.txt`: what was found in the source code, per kernel: memory traffic relative to FP64, and number of
+  FP32/FP64 conversions.
+
+**Estimated and measured time per step** on an RTX 6000 Ada (256³ grid, SMP split at plane 128, measured over 4900 steps):
+
+| strategy | estimated (ms) | measured (ms) | difference | estimated speed-up | measured speed-up |
+|---|---|---|---|---|---|
+| FP64 (`DP`) | 62.8 | 64.2 | −2 % | 1.00× | 1.00× |
+| FP32 (`SP`) | 31.9 | 29.8 | +7 % | 1.97× | 2.16× |
+| AMP | 51.7 | 45.8 | +13 % | 1.21× | 1.40× |
+| SMP | 47.4 | 46.5 | +2 % | 1.32× | 1.38× |
+
+The SMP times are only comparable if the split is the same in both. To get the SMP estimate of this table, add `NJ_SPLIT = 128`
+to `channel/estimator_cfg.py`, the same value as `nj_split` in `input.nml`. Without it, the estimator takes the split from
+`log_omega_max.txt`.
+
+### Check the flow against the DNS
+
+To check that the solver works, we ran the case once on a small grid and compared it with the DNS of
+Bernardini, Pirozzoli and Orlandi (2014), taken from the
+[DNS database of the Sapienza University of Rome](https://newton.dma.uniroma1.it/channel/) ([details below](#the-dns-reference-data)).
+
+| setting | value |
+|---|---|
+| build | FP32 |
+| grid | `nx = 96, ny = 64, nz = 96` |
+| time steps | `nsteps = 160000`, averages from step `nstat = 70000` on (time 160 to 369) |
+| flow | `re = 2800, mach = 0.3, force = 0.00413` |
+| time step | `cfl = 1.5` |
+
+![Channel-flow solver compared with the DNS](results/results_comp/dns_check_96x64x96.png)
+
+The solver compares well with the DNS. The friction Reynolds number is 184 (DNS: 183). Between y+ = 5 and 100 the mean velocity
+is within 1 % and the Reynolds stresses are within about 7 %. The figure stops at y+ = 100, because above it the two are not comparable: this case has a
+symmetry plane at the channel centre, which forces the wall-normal fluctuation to zero, while the DNS is a full channel.
+
+This check only concerns the flow. The profile and the timing use the default 256³ grid and 5000 steps, too short for a
+developed flow.
+
+**To repeat it**, put the settings above in `input.nml` (and `nj_split = 32` for the SMP build), run a build, e.g. `./channel_fp32`
+(about 25 minutes on a GTX 1650). Delete old `results/mean_profile_*.txt` files from timing runs, then in `channel/` run
+`mv mean_profile_*.txt ../results/` and `python3 compare.py`. It prints a table and, with matplotlib installed, draws the same
+figure and saves it as `results/compare.png`. The builds will not agree exactly with each other: turbulence is chaotic, so only the averages can be compared, and these
+still vary by a few per cent. Restore `input.nml` afterwards.
+
+### The DNS reference data
+
+`channel/reference/chann180.dat` is a direct numerical simulation of incompressible turbulent channel flow at friction Reynolds number 183.
+
+- **Source:** the DNS database of the Sapienza University of Rome, <https://newton.dma.uniroma1.it/channel/>. The file is an
+  unchanged copy of <https://newton.dma.uniroma1.it/channel/stat/chann180.dat>, downloaded on 30 December 2026.
+- **Columns:** `y`, `y+`, `U+`, `u'+`, `v'+`, `w'+`, `u'v'+`, then three vorticity fluctuations. A prime means r.m.s. The
+  profiles are averaged over both halves of the channel; `y` is in half-heights.
+- **Why it applies here:** at Mach 0.3 the flow is close to incompressible.
+- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is not covered by the MIT License of this repository. If you use it, cite:
+
+> M. Bernardini, S. Pirozzoli, P. Orlandi (2014). Velocity statistics in turbulent channel flow up to Re_τ = 4000.
+> *Journal of Fluid Mechanics* 742, 171–191. [doi:10.1017/jfm.2013.674](https://doi.org/10.1017/jfm.2013.674)
 
 ---
 
@@ -67,13 +231,14 @@ If FP32 is not enough, estimate AMP and SMP in the six steps below. The scripts 
 | step | what it does | script | output file in `OUTPUT_DIR` |
 |---|---|---|---|
 | 1 | inputs | you, then all scripts | |
-| 2 | decomposition of kernel time | `mpest/step1_profile.py` | `<case>_step1_kernels.txt` |
-| 3 | traffic ratio | `mpest/step3_scan.py` | `<case>_step3_scan.txt` |
-| 4 | kernel time in AMP | `mpest/step4_estimate.py` (conversions: `step3_scan.py`) | `<case>_<GPU>_estimate.txt` |
-| 5 | kernel time in SMP | `mpest/step4_estimate.py` (domain split: `step2_split.py`) | `<case>_step2_split.txt`, `<case>_<GPU>_estimate.txt` |
-| 6 | time per iteration and speed-up | `mpest/step4_estimate.py` | `<case>_<GPU>_estimate.txt` |
+| 2 | decomposition of kernel time | `mpest/kernel_profile.py` | `<case>_kernels.txt` |
+| 3 | traffic ratio | `mpest/source_scan.py` | `<case>_scan.txt` |
+| 4 | kernel time in AMP | `mpest/estimate.py` (conversions: `source_scan.py`) | `<case>_<GPU>_estimate.txt` |
+| 5 | kernel time in SMP | `mpest/estimate.py` (domain split: `domain_split.py`) | `<case>_split.txt`, `<case>_<GPU>_estimate.txt` |
+| 6 | time per iteration and speed-up | `mpest/estimate.py` | `<case>_<GPU>_estimate.txt` |
 
-`mpest/run.py` runs the four scripts in order. `--steps` takes **script** numbers, e.g. `--steps 34` after changing the AMP arrays.
+`mpest/run.py` runs the four scripts. To repeat only some of them, e.g. after changing the AMP arrays, add
+`--only source_scan estimate`.
 
 ---
 
@@ -110,8 +275,8 @@ are faster than its FP64 cores, also add the ratio to `TC64`.
 | symbol | meaning |
 |---|---|
 | $`\mathcal{A}_r, e_a, w_a^s`$ | distinct arrays in the loop body of kernel $`r`$, their number of elements, and bytes per element under strategy $`s`$ |
-| $`\mathcal{A}_r^{cvt}, c_{r,a}`$ | arrays stored in FP32 in AMP but FP64 in the baseline, and their number of references in the loop body |
-| $`n_{r,it}`$ | loop iterations per launch |
+| $`\mathcal{A}_r^{cvt}, c_{r,a}`$ | arrays stored in FP32 in AMP but FP64 in the baseline, and the number of their elements read or written per loop iteration |
+| $`n_{r,it}`$ | loop iterations per launch (of the innermost loop body) |
 
 There are two ways to provide these.
 
@@ -141,11 +306,11 @@ candidates because of cancellation. The estimator predicts **time only**: test a
 your solver.
 
 **Option B: table** (`SCAN_MODE = 'table'`), for CUDA, HIP, Kokkos, OpenMP or anything the scanner cannot read. Run
-`python3 mpest/step1_profile.py <case folder>` first to get the kernel names, then write one row per kernel in `KERNEL_TABLE`:
+`python3 mpest/kernel_profile.py <case folder>` first to get the kernel names, then write one row per kernel in `KERNEL_TABLE`:
 
 ```
 # columns: kernel jdep rho_SP rho_AMP cvt_AMP trips
-compute_rhs_61   1  0.5  0.75  121615200  30403800
+compute_primitives_24   1  0.5  0.773  83886080  16777216
 ```
 
 | column | meaning |
@@ -155,11 +320,12 @@ compute_rhs_61   1  0.5  0.75  121615200  30403800
 | `cvt_AMP` | conversions per launch, $`N_{r,cvt}`$ ([Step 4](#step-4---kernel-time-in-amp)) |
 | `trips` | loop iterations per launch, $`n_{r,it}`$. Optional: with 0, SMP latencies are assumed not to overlap |
 
-*Worked example.* `compute_rhs_61` in the RK3D source uses `q` (5 values per point), `pres` (1), `visc` (1) and `rhs` (5).
-AMP stores `visc` and `rhs` in FP32.
-- FP64 bytes per point: 12 × 8 = 96. AMP: 6 × 8 + 6 × 4 = 72. So `rho_AMP` = 72/96 = 0.75.
-- Loop iterations: 254 × 190 × 126 points × 5 components = 30 403 800.
-- References to FP32 arrays in the loop body: `visc` once, `rhs` three times. So `cvt_AMP` = 4 × 30 403 800 = 121 615 200.
+*Worked example.* `compute_primitives_24` of the channel case reads `q` (5 values per point) and writes `rho`, `u`, `v`, `w`, `p`
+and `t` (1 each). AMP stores `q` in FP32.
+- FP64 bytes per point: 11 × 8 = 88. AMP: 6 × 8 + 5 × 4 = 68. So `rho_AMP` = 68/88 = 0.773. (The source scan gives 0.776
+  because it also counts the ghost cells of the six arrays.)
+- Loop iterations: 256³ = 16 777 216.
+- 5 values of `q` are read. `q(i,j,k,2)` appears twice, but is loaded and converted once. So `cvt_AMP` = 5 × 16 777 216 = 83 886 080.
 
 ### 1c. Roofline profile of the FP64 solver
 
@@ -172,6 +338,10 @@ AMP stores `visc` and `rhs` in FP32.
 | $`\eta`$ | achievable fraction of $`B`$ | computed from $`D_r/t_r`$ |
 
 Profile the FP64 build on the GPU you want the estimate for, with the grid and input of the case of interest.
+
+**`channel/profile_gpu.sh` does (i) to (iii) and (v) in one go.** For your own solver, copy it and change the block at the top: the
+program, the input file, and how to set the number of time steps. It does not count tensor-core operations, so add the DMMA
+metric of (iii) if your solver calls DGEMM. The commands it runs are explained below.
 
 #### (i) Check that you may read the counters
 
@@ -340,7 +510,7 @@ t_{r,lat} = t_r - \max(t_{r,mem},\, t_{r,fp}) \ge 0,
 The same loads and stores are issued whatever their precision, so $`t_{r,lat}`$ is assumed not to change with precision.
 $`t_{r,mem}`$ and $`t_{r,fp}`$ are rescaled in Steps 4 and 5.
 
-**What to check** in `<case>_step1_kernels.txt`:
+**What to check** in `<case>_kernels.txt`:
 - `launches_per_iter` equals `PER` (less the excluded kernels in marker mode).
 - `T_DP_s` is close to the measured time per step of an unprofiled run.
 - `eta` is typically about 0.7 to 1. A value of exactly 1 can mean that the bandwidth of `PROFILE_GPU` is too low.
@@ -359,7 +529,7 @@ For FP32, $`w_a = 4`$ for all floating-point arrays while integer arrays keep th
 For AMP, $`w_a = 4`$ only for the arrays declared in FP32, so $`0.5 \le \rho_{r,AMP} \le 1`$. Each array counts once per
 kernel: repeated stencil accesses to neighbouring points are assumed to be served from the cache.
 
-**What to check** in `<case>_step3_scan.txt`:
+**What to check** in `<case>_scan.txt`:
 - `unmapped` lists kernels that were not found in the source. They get `rho_SP = 0.5` and `rho_AMP = 1`. Library kernels
   (`cublas_*`) are expected here. For any other kernel, check that the source is the profiled version, or use table mode.
 - `trips` matches the loop size you expect. If not, a name is missing from `PARAMS`.
@@ -367,7 +537,7 @@ kernel: repeated stencil accesses to neighbouring points are assumed to be serve
 
 ## Step 4 - Kernel time in AMP
 
-In AMP the arithmetic is still FP64, so every reference to an FP32 array needs a conversion:
+In AMP the arithmetic is still FP64, so every element read from or written to an FP32 array needs a conversion:
 
 ```math
 N_{r,cvt} = n_{r,it}\sum_{a\in\mathcal{A}_r^{cvt}} c_{r,a}, \qquad
@@ -378,11 +548,14 @@ t_{r,cvt} = \frac{N_{r,cvt}}{C}, \qquad C = n_{cvt}\,N_{SM}\,f_{clk}
 t_{r,AMP} = \max(\rho_{r,AMP}\, t_{r,mem},\; t_{r,fp}) + t_{r,lat} + t_{r,cvt}
 ```
 
+An element read several times in the same loop body counts once, because the compiler loads and converts it once. A statement
+outside an inner loop counts only with the iterations of the loops around it.
+
 Conversions add to the latency because each lies on the dependency chain between a load, the FP64 operation and the store.
 
 **In practice:** conversions are cheap on server GPUs ($`n_{cvt}`$ = 16) but eight times slower per SM on workstation GPUs
 ($`n_{cvt}`$ = 2). If AMP gains little there, look for kernels with a large `cvt_AMP` and a `rho_AMP` close to 1: keep those arrays in FP64.
-To try another set of arrays, edit the declarations in `AMP_DIR` and run `python3 mpest/run.py <case folder> --steps 34`.
+To try another set of arrays, edit the declarations in `AMP_DIR` and run `python3 mpest/run.py <case folder> --only source_scan estimate`.
 No new profile is needed.
 
 ## Step 5 - Kernel time in SMP
@@ -413,7 +586,7 @@ where $`N_p`$ includes the ghost cells of the block, so $`\sigma_{64}+\sigma_{32
 
 The threshold is empirical. Plot the plane maxima, or contours of $`\log\omega`$, and choose a value that keeps all the
 unsteady regions in FP64. Alternatives: `NJ_SPLIT = <plane>` without a file fixes the split directly, and `SPLIT_FORMAT = 'fortran'`
-reads a 3D unformatted field (record layout in `mpest/step2_split.py`).
+reads a 3D unformatted field (record layout in `mpest/domain_split.py`).
 
 **Kernel time.** The two blocks run asynchronously on separate CUDA streams. Their traffic and arithmetic share the same
 hardware and add up. Their latencies overlap only if both kernels fit on the GPU at once, i.e. within the resident thread
@@ -431,7 +604,7 @@ t_{r,SMP} = \max\left[(\sigma_{64}+\sigma_{32}\,\rho_{r,32})\, t_{r,mem},\;
 \left(\sigma_{64}+\sigma_{32}\frac{P_{64}}{P_{32}}\right) t_{r,fp}\right] + t_{r,lat}^{SMP}
 ```
 
-**In practice:** the gain grows with the FP32 fraction `f` in `<case>_step2_split.txt`. Kernels over grid points usually
+**In practice:** the gain grows with the FP32 fraction `f` in `<case>_split.txt`. Kernels over grid points usually
 exceed $`\Theta`$ by far (a few hundred thousand threads), so overlap (`smp_overlap = 1` in the output) is limited to small kernels.
 
 ## Step 6 - Time per iteration and speed-up
@@ -516,18 +689,42 @@ NSTEPS = 1000000                               # Step 6, optional
 ## Files
 
 ```
-mpest/common.py          GPU table, config defaults and loader
-mpest/step1_profile.py   reads the ncu logs, splits the kernel times   (Step 2)
-mpest/step2_split.py     SMP domain split                              (Step 5)
-mpest/step3_scan.py      traffic ratios, conversions, work fractions   (Steps 3-5)
-mpest/step4_estimate.py  AMP and SMP times, speed-up                   (Steps 4-6)
-mpest/run.py             runs the four scripts
-tests/test_example.py    checks the example against example/expected*/
-example/                 synthetic RK3D case
-docs/                    flowchart
+mpest/common.py            GPU table, config defaults and loader
+mpest/kernel_profile.py    reads the ncu logs, splits the kernel times   (Step 2)
+mpest/domain_split.py      SMP domain split                              (Step 5)
+mpest/source_scan.py       traffic ratios, conversions, work fractions   (Steps 3-5)
+mpest/estimate.py          AMP and SMP times, speed-up                   (Steps 4-6)
+mpest/run.py               runs the four scripts
+channel/SP_DP, AMP, SMP    source of the channel-flow solver
+channel/Makefile           compiles it
+channel/input.nml          grid, number of steps, flow, SMP split
+channel/estimator_cfg.py   estimator config of this case
+channel/profile_gpu.sh     launches per step, I and beta on your GPU
+channel/measure_time.sh    measured time per step of the four builds
+channel/compare.py         compares the flow with the DNS
+channel/reference/         DNS data
+results/logs/<GPU>/        profile logs and measured times
+results/estimates/<GPU>/   output of the estimator
+results/results_comp/      figure of the DNS check
+results/                   also: mean_profile_<build>.txt, compare.png
+docs/                      flowchart
 ```
 
 ## How to cite
+
+If you use this tool, can cite the following paper ([arXiv:2612.45048](https://arxiv.org/abs/2612.45048)):
+
+```bibtex
+@misc{ruikar2026precisionmattersarithmeticspatial,
+      title={Precision Where It Matters: Arithmetic and Spatial Mixed Precision for Faster, Energy-Efficient Turbulence Simulations on GPUs},
+      author={Kartik Ruikar and CP AbdulGafoor and Ritu Raj Kumar and BB Raghuram and Nagabhushana Rao Vadlamani},
+      year={2026},
+      eprint={2612.45048},
+      archivePrefix={arXiv},
+      primaryClass={physics.flu-dyn},
+      url={https://arxiv.org/abs/2612.45048},
+}
+```
 
 ## License
 

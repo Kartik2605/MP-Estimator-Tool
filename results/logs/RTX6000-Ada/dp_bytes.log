@@ -1,0 +1,1525 @@
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1395881 (/home1/Kartik/Estimator_channel_example/channel/channel_fp64)
+ half channel, build fp64, grid 256 x 256 x 256, dt  5.766E-04
+ step        1  time    0.0006  residuals   1.022E-01  2.203E-01
+==PROF== Profiling "save_old_7" - 0 (1/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 1 (2/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 2 (3/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 3 (4/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 4 (5/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 5 (6/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 6 (7/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 7 (8/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 8 (9/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 9 (10/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 10 (11/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 11 (12/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 12 (13/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 13 (14/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 14 (15/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 15 (16/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 16 (17/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 17 (18/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 18 (19/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 19 (20/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 20 (21/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 21 (22/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 22 (23/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 23 (24/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 24 (25/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 25 (26/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 26 (27/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 27 (28/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 28 (29/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 29 (30/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 30 (31/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 31 (32/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 32 (33/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 33 (34/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 34 (35/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 35 (36/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 36 (37/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 37 (38/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 38 (39/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 39 (40/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 40 (41/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 41 (42/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 42 (43/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 43 (44/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 44 (45/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "write_statistics_368" - 45 (46/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "save_old_7" - 46 (47/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 47 (48/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 48 (49/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 49 (50/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 50 (51/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 51 (52/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 52 (53/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 53 (54/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 54 (55/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 55 (56/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 56 (57/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 57 (58/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 58 (59/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 59 (60/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 60 (61/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 61 (62/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 62 (63/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 63 (64/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 64 (65/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 65 (66/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 66 (67/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 67 (68/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 68 (69/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 69 (70/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 70 (71/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 71 (72/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 72 (73/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 73 (74/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 74 (75/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 75 (76/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 76 (77/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 77 (78/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 78 (79/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 79 (80/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 80 (81/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 81 (82/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 82 (83/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 83 (84/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 84 (85/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 85 (86/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 86 (87/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 87 (88/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 88 (89/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 89 (90/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 90 (91/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "write_statistics_368" - 91 (92/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "save_old_7" - 92 (93/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 93 (94/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 94 (95/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 95 (96/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 96 (97/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 97 (98/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 98 (99/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 99 (100/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 100 (101/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 101 (102/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 102 (103/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 103 (104/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 104 (105/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 105 (106/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 106 (107/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 107 (108/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 108 (109/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 109 (110/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 110 (111/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 111 (112/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 112 (113/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 113 (114/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 114 (115/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 115 (116/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 116 (117/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 117 (118/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 118 (119/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 119 (120/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 120 (121/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_primitives_24" - 121 (122/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_45" - 122 (123/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_62" - 123 (124/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_bcs_79" - 124 (125/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_visc_102" - 125 (126/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_gradients_119" - 126 (127/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_142" - 127 (128/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_165" - 128 (129/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "set_gradient_bcs_188" - 129 (130/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_210" - 130 (131/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_238" - 131 (132/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_fluxes_266" - 132 (133/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "compute_rhs_303" - 133 (134/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "update_solution_328" - 134 (135/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 135 (136/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "monitoring_349" - 136 (137/138): 0%....50%....100% - 1 pass
+==PROF== Profiling "write_statistics_368" - 137 (138/138): 0%....50%....100% - 1 pass
+==PROF== Trying to shutdown target application
+[1395881] channel_fp64@127.0.0.1
+  save_old_7 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.30
+    gpu__time_duration.sum          ms         1.60
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.50
+    gpu__time_duration.sum          ms         1.93
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        67.24
+    gpu__time_duration.sum          us       146.88
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.60
+    gpu__time_duration.sum          us        11.17
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.36
+    gpu__time_duration.sum          us        24.19
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       252.05
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.06
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        89.89
+    gpu__time_duration.sum          us       226.56
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        10.00
+    gpu__time_duration.sum          us        23.36
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.70
+    gpu__time_duration.sum          us        14.82
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.64
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.17
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.83
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.67
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.49
+    gpu__time_duration.sum          ms         1.86
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        66.65
+    gpu__time_duration.sum          us       144.58
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.90
+    gpu__time_duration.sum          us        12.13
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.56
+    gpu__time_duration.sum          us        21.09
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       251.48
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.06
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        90.35
+    gpu__time_duration.sum          us       230.46
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         9.92
+    gpu__time_duration.sum          us        24.38
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.68
+    gpu__time_duration.sum          us        15.10
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.64
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.55
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.17
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.83
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.67
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.49
+    gpu__time_duration.sum          ms         1.86
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        66.01
+    gpu__time_duration.sum          us       142.27
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.98
+    gpu__time_duration.sum          us        11.74
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.75
+    gpu__time_duration.sum          us        20.77
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       251.92
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.07
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        89.21
+    gpu__time_duration.sum          us       226.18
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        10.23
+    gpu__time_duration.sum          us        24.54
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.78
+    gpu__time_duration.sum          us        15.62
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.64
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.83
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.68
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  monitoring_349 (65535, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       303.93
+    gpu__time_duration.sum          us       347.84
+    ---------------------- ----------- ------------
+
+  monitoring_349 (2, 1, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Kbyte       687.87
+    gpu__time_duration.sum          us        57.31
+    ---------------------- ----------- ------------
+
+  write_statistics_368 (256, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       541.63
+    gpu__time_duration.sum          us       623.74
+    ---------------------- ----------- ------------
+
+  save_old_7 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.29
+    gpu__time_duration.sum          ms         1.60
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.50
+    gpu__time_duration.sum          ms         1.91
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        66.39
+    gpu__time_duration.sum          us       144.35
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         6.13
+    gpu__time_duration.sum          us        12.86
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.53
+    gpu__time_duration.sum          us        19.90
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       251.99
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.07
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        90.30
+    gpu__time_duration.sum          us       227.01
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         9.88
+    gpu__time_duration.sum          us        24.58
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.63
+    gpu__time_duration.sum          us        15.94
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.62
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.55
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.84
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.67
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.49
+    gpu__time_duration.sum          ms         1.85
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        65.53
+    gpu__time_duration.sum          us       140.29
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.97
+    gpu__time_duration.sum          us        11.62
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.91
+    gpu__time_duration.sum          us        23.04
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       252.24
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.06
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        89.29
+    gpu__time_duration.sum          us       224.22
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        10.32
+    gpu__time_duration.sum          us        25.18
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.87
+    gpu__time_duration.sum          us        16.38
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.63
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.55
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.84
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.67
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.49
+    gpu__time_duration.sum          ms         1.86
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        65.93
+    gpu__time_duration.sum          us       141.98
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.95
+    gpu__time_duration.sum          us        11.74
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.62
+    gpu__time_duration.sum          us        19.90
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       252.09
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.06
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        89.96
+    gpu__time_duration.sum          us       226.82
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        10.06
+    gpu__time_duration.sum          us        25.44
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.75
+    gpu__time_duration.sum          us        15.94
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.64
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.83
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.67
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  monitoring_349 (65535, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       303.92
+    gpu__time_duration.sum          us       347.84
+    ---------------------- ----------- ------------
+
+  monitoring_349 (2, 1, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Kbyte       677.25
+    gpu__time_duration.sum          us        56.83
+    ---------------------- ----------- ------------
+
+  write_statistics_368 (256, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       541.54
+    gpu__time_duration.sum          us       622.50
+    ---------------------- ----------- ------------
+
+  save_old_7 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.29
+    gpu__time_duration.sum          ms         1.60
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.50
+    gpu__time_duration.sum          ms         1.92
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        65.77
+    gpu__time_duration.sum          us       141.34
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.99
+    gpu__time_duration.sum          us        12.67
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.81
+    gpu__time_duration.sum          us        19.74
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       252.13
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.06
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        89.17
+    gpu__time_duration.sum          us       224.99
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        10.32
+    gpu__time_duration.sum          us        25.41
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.84
+    gpu__time_duration.sum          us        17.15
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.65
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.17
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.83
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.67
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.49
+    gpu__time_duration.sum          ms         1.87
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        64.84
+    gpu__time_duration.sum          us       138.69
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         6.10
+    gpu__time_duration.sum          us        11.74
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         9.17
+    gpu__time_duration.sum          us        20.67
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       252.18
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.08
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        89.83
+    gpu__time_duration.sum          us       227.97
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        10.01
+    gpu__time_duration.sum          us        24.80
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.72
+    gpu__time_duration.sum          us        15.78
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.64
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.61
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.17
+    gpu__time_duration.sum          ms         2.60
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.84
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.67
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  compute_primitives_24 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.49
+    gpu__time_duration.sum          ms         1.86
+    ---------------------- ----------- ------------
+
+  set_bcs_45 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        65.74
+    gpu__time_duration.sum          us       140.51
+    ---------------------- ----------- ------------
+
+  set_bcs_62 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.93
+    gpu__time_duration.sum          us        11.58
+    ---------------------- ----------- ------------
+
+  set_bcs_79 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         8.84
+    gpu__time_duration.sum          us        21.41
+    ---------------------- ----------- ------------
+
+  compute_visc_102 (134169, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       251.82
+    gpu__time_duration.sum          ms         2.36
+    ---------------------- ----------- ------------
+
+  compute_gradients_119 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         1.65
+    gpu__time_duration.sum          ms         2.07
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_142 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        89.32
+    gpu__time_duration.sum          us       227.68
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_165 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte        10.34
+    gpu__time_duration.sum          us        26.85
+    ---------------------- ----------- ------------
+
+  set_gradient_bcs_188 (512, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte         5.79
+    gpu__time_duration.sum          us        16.10
+    ---------------------- ----------- ------------
+
+  compute_fluxes_210 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.15
+    gpu__time_duration.sum          ms         2.63
+    ---------------------- ----------- ------------
+
+  compute_fluxes_238 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.55
+    ---------------------- ----------- ------------
+
+  compute_fluxes_266 (131584, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.18
+    gpu__time_duration.sum          ms         2.54
+    ---------------------- ----------- ------------
+
+  compute_rhs_303 (131072, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.83
+    gpu__time_duration.sum          ms         3.25
+    ---------------------- ----------- ------------
+
+  update_solution_328 (655360, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Gbyte         2.68
+    gpu__time_duration.sum          ms         3.06
+    ---------------------- ----------- ------------
+
+  monitoring_349 (65535, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       303.93
+    gpu__time_duration.sum          us       347.87
+    ---------------------- ----------- ------------
+
+  monitoring_349 (2, 1, 1)x(256, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Kbyte       685.82
+    gpu__time_duration.sum          us        57.34
+    ---------------------- ----------- ------------
+
+  write_statistics_368 (256, 1, 1)x(128, 1, 1), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes.sum              Mbyte       541.65
+    gpu__time_duration.sum          us       623.87
+    ---------------------- ----------- ------------
+
