@@ -93,12 +93,12 @@ The estimator needs two things for a new solver: a profile of the FP64 build and
 python3 mpest/run.py <case folder>
 ```
 
-**Profile.** Copy `channel/profile_gpu.sh` and change the block at its top, i.e., the program, the input file, and how the number of time steps is set.
+**Profile:** Copy `channel/profile_gpu.sh` and change the block at its top, i.e., the program, the input file, and how the number of time steps is set.
 The script finds the launches of one time step and writes two logs: one with the bytes and times, the other with the FP64 operations. It requires
 access to the hardware counters of the GPU, which is often restricted to administrators on shared clusters. The
 script does not count the operations of cuBLAS DGEMM on the A100, H100, H200, B200 and RTX PRO 6000. The DMMA metric of `ncu` has to be added for solvers that call it.
 
-**Config.** Each case is a folder with an `estimator_cfg.py`. Its relative paths start from that folder.
+**Configuration:** Each case is a folder with an `estimator_cfg.py`. Its relative paths start from that folder.
 
 ```python
 CASE_NAME = 'my_case'
@@ -121,12 +121,12 @@ developed FP64 flow field. `SPLIT_FILE` then lists the plane maxima of $`\log_{1
 sets the threshold. Two more settings are often useful. `ITER_OUTSIDE` and `ITER_STAGE_KERNEL` replace `LOG_ITERATIONS` to leave routines out of
 the timed step, as in `channel/estimator_cfg.py`. A GPU missing from the table is added as one line in `GPUS`. All other keys are described in `mpest/common.py`.
 
-**Limits.** The source scan reads OpenACC Fortran compiled with NVHPC and is not a compiler. Kernels it cannot find are listed as `unmapped` in
+**Limitation:** The source scan reads OpenACC Fortran compiled with NVHPC and is not a compiler. Kernels it cannot find are listed as `unmapped` in
 `<case>_scan.txt`. For other languages, set `SCAN_MODE = 'table'` and give one row per kernel in `KERNEL_TABLE`, with the columns
 `kernel jdep rho_SP rho_AMP cvt_AMP trips` (explained in `mpest/source_scan.py`). The split is one-dimensional, with the FP64 block at the low-index end. Changes in cache
 hit rate, host-device transfers and MPI communication are not modelled. The estimate covers time only, and the accuracy of AMP and SMP has to be tested separately.
 
-**Files.** The repository is organised as follows.
+**Files:** The repository is organised as follows.
 
 | path | content |
 |---|---|
